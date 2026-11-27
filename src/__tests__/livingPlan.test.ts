@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildLivingJson, CEILING, EAST_WINDOWS, ROOM, SOUTH_WINDOWS } from '../../scripts/living-plan';
+import { buildLivingJson, CEILING, EAST_WINDOWS, ROOM, SOUTH_WINDOWS, WINDOW } from '../../scripts/living-plan';
 import living from '../../docs/examples/living-room.json';
 import { getIssues } from '../derive/checks';
 import { getLevelElevations } from '../derive/levels';
@@ -54,6 +54,9 @@ describe('docs/examples/living-room.json', () => {
     expect(windows.filter((o) => side(o) === 'south')).toHaveLength(SOUTH_WINDOWS.length);
     expect(windows.filter((o) => side(o) === 'east')).toHaveLength(EAST_WINDOWS.length);
     expect(windows).toHaveLength(9);
+    // Measured: a 10'5.5" ceiling, the sill 7'4" under it, the opening 5'10" high.
+    expect([CEILING, WINDOW.sill, WINDOW.height]).toEqual([125.5, 37.5, 70]);
+    expect(windows.every((o) => o.sill === 37.5 && o.height === 70)).toBe(true);
     // The south windows are two groups of three, mirrored about the middle of the wall; the east three are centred.
     const mids = (s: 'south' | 'east') => windows.filter((o) => side(o) === s).map(along).sort((p, q) => p - q);
     expect(mids('south').map((x, i, all) => x + all[5 - i])).toEqual(Array(6).fill(ROOM.w));

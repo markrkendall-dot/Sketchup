@@ -9,20 +9,21 @@
 //   - north wall: a wide entrance into the house at its west end, and a smaller door to the outside
 //     at its east end;
 //   - west wall: an inside wall, solid but for a dog door 2 ft wide and 3 ft high at the floor, at
-//     its south end.
+//     its south end;
+//   - measured (27 Nov 2026): the ceiling 10'5.5"; from the top of the window sill to the ceiling
+//     7'4" (so the sill is 37.5" up); the window opening 5'10" high.
 //
-// READ OFF THE PHOTOS, not measured (scaled from the room's two given lengths and a door taken as
-// 80" high; good to an inch or two at best, so measure before building anything to them):
-//   - the ceiling: about 9 ft, the kitchen's (the window casings top out about 8" over the door
-//     casings and 14" under the ceiling, photos 01 and 02);
-//   - the windows: nine alike, one-over-one double-hung, about 22" x 66" inside 4.5" casings, sill
-//     about 22"; casings about 3" apart;
+// READ OFF THE PHOTOS, not measured (scaled from the room's two given lengths; good to an inch or
+// two at best, so measure before building anything to them):
+//   - the windows: nine alike, one-over-one double-hung, about 22" wide inside 4.5" casings;
+//     casings about 3" apart;
+//   - the doors' height: about 8 ft (their casings top out about 8" under the windows', photo 01);
 //   - south wall (photo 02): two groups of three with a wider pier (about 6.5") in the middle, the
 //     end casings about 11" from each corner;
 //   - east wall (photo 01): three, centred, the end casings about 19" from each corner;
-//   - the wide entrance (photos 03 and 04): a pair of full-glass doors, about 5 ft x 6'8", swinging
+//   - the wide entrance (photos 03 and 04): a pair of full-glass doors, about 5 ft wide, swinging
 //     into this room, its casing against the west wall;
-//   - the outside door (photos 01 and 03): full glass, about 32" x 80", hinged on its east jamb,
+//   - the outside door (photos 01 and 03): full glass, about 32" wide, hinged on its east jamb,
 //     swinging in, its casing against the east wall;
 //   - the dog door (photos 02 and 04): its south side about 10" from the south wall;
 //   - olive-green walls, white trim and ceiling, a dark wood floor.
@@ -43,16 +44,16 @@ import { addOpeningAt, drawWalls, label, roof, stableIds, store, win } from './p
 
 /** The room's inside faces: 19 ft east to west, 11'5" north to south (MK). */
 export const ROOM = { w: 228, d: 137 };
-/** About 9 ft by the photos: the kitchen's measured ceiling. */
-export const CEILING = 108;
+/** Measured: 10'5.5". */
+export const CEILING = 125.5;
 /** A guess: the kitchen's outside walls. */
 const TE = 6.5;
 const TRIM_WHITE = '#f1efe9';
 
 /** The casings (photos): about 4.5" wide, white. */
 const CASING = 4.5;
-/** The windows (photos): 22" x 66" inside the casing, sill 22", one over one. */
-const WINDOW = { width: 22, height: 66, sill: 22 };
+/** The windows, one over one: 70" high with the sill 88" under the ceiling (measured); 22" wide (photos). */
+export const WINDOW = { width: 22, height: 70, sill: CEILING - 88 };
 /** A window with its casings, and the wall between two casings (photos). */
 const UNIT = WINDOW.width + 2 * CASING;
 const PIER = 3.25;
@@ -64,10 +65,10 @@ const southStart = (ROOM.w - 6 * UNIT - 4 * PIER - MID_PIER) / 2 + UNIT / 2;
 export const SOUTH_WINDOWS = [0, 1, 2].map((i) => southStart + i * pitch).concat([0, 1, 2].map((i) => ROOM.w - southStart - (2 - i) * pitch));
 /** The three east windows' middles, north to south, centred on the wall. */
 export const EAST_WINDOWS = [-1, 0, 1].map((i) => ROOM.d / 2 + i * pitch);
-/** The wide entrance (photos 03 and 04): a pair of full-glass doors, 5 ft x 6'8", its casing against the west wall. */
-const ENTRANCE = { width: 60, height: 80, x: CASING + 1.5 + 30 };
-/** The outside door (photos 01 and 03): 32" x 80", its casing against the east wall. */
-const EXIT = { width: 32, height: 80, x: ROOM.w - CASING - 0.5 - 16 };
+/** The wide entrance (photos 03 and 04): a pair of full-glass doors, 5 ft x 8 ft, its casing against the west wall. */
+const ENTRANCE = { width: 60, height: 96, x: CASING + 1.5 + 30 };
+/** The outside door (photos 01 and 03): 32" x 8 ft, its casing against the east wall. */
+const EXIT = { width: 32, height: 96, x: ROOM.w - CASING - 0.5 - 16 };
 /** The dog door: 2 ft x 3 ft (MK); its south side about 10" from the south wall (photo 04). */
 const DOG_DOOR = { width: 24, height: 36, y: ROOM.d - 10 - 12 };
 /** Olive-green walls, white trim and ceiling, a dark wood floor (photos). */
