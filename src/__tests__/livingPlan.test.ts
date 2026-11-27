@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildLivingJson, CEILING, EAST_WINDOWS, ROOM, SOUTH_WINDOWS, WINDOW } from '../../scripts/living-plan';
+import { BEYOND, buildLivingJson, CEILING, EAST_WINDOWS, ENTRANCE, ROOM, SOUTH_WINDOWS, WINDOW } from '../../scripts/living-plan';
 import living from '../../docs/examples/living-room.json';
 import { getIssues } from '../derive/checks';
 import { getLevelElevations } from '../derive/levels';
@@ -13,12 +13,13 @@ const plan: Plan = migrate(living);
 const [lid] = firstStructure(plan).levelOrder;
 const lvl = plan.levels[lid];
 
-/** Which wall an opening is in, by the wall's two ends (inside faces at x 0..w, y 0..d). */
-function side(o: Opening): 'north' | 'south' | 'east' | 'west' {
+/** Which of the living room's walls an opening is in (centerlines 3.25" outside the faces at x 0..w, y 0..d); the room beyond's are 'beyond'. */
+function side(o: Opening): 'north' | 'south' | 'east' | 'west' | 'beyond' {
   const w = lvl.walls[o.wallId];
   const [a, b] = [lvl.nodes[w.a], lvl.nodes[w.b]];
-  if (a.y === b.y) return a.y < 0 ? 'north' : 'south';
-  return a.x < 0 ? 'west' : 'east';
+  if (a.y === b.y) return a.y === -3.25 ? 'north' : a.y === ROOM.d + 3.25 ? 'south' : 'beyond';
+  if (Math.min(a.y, b.y) < -3.25) return 'beyond';
+  return a.x === -3.25 ? 'west' : 'east';
 }
 /** An opening's centre along its wall, from the room's west or north inside face. */
 function along(o: Opening): number {
@@ -50,13 +51,13 @@ describe('docs/examples/living-room.json', () => {
   });
 
   it('has six south windows, three east windows, the glass doors and outside door on the north wall, and the dog door', () => {
-    const windows = openings.filter((o) => o.type === 'window');
+    const windows = openings.filter((o) => o.type === 'window' && side(o) !== 'beyond');
     expect(windows.filter((o) => side(o) === 'south')).toHaveLength(SOUTH_WINDOWS.length);
     expect(windows.filter((o) => side(o) === 'east')).toHaveLength(EAST_WINDOWS.length);
     expect(windows).toHaveLength(9);
-    // Measured: a 10'5.5" ceiling, the sill 7'4" under it, the opening 5'10" high.
-    expect([CEILING, WINDOW.sill, WINDOW.height]).toEqual([125.5, 37.5, 70]);
-    expect(windows.every((o) => o.sill === 37.5 && o.height === 70)).toBe(true);
+    // Measured: a 10'5.5" ceiling, the sill 7'4" under it, the opening 5'10" x 23".
+    expect([CEILING, WINDOW.sill, WINDOW.height, WINDOW.width]).toEqual([125.5, 37.5, 70, 23]);
+    expect(windows.every((o) => o.sill === 37.5 && o.height === 70 && o.width === 23)).toBe(true);
     // The south windows are two groups of three, mirrored about the middle of the wall; the east three are centred.
     const mids = (s: 'south' | 'east') => windows.filter((o) => side(o) === s).map(along).sort((p, q) => p - q);
     expect(mids('south').map((x, i, all) => x + all[5 - i])).toEqual(Array(6).fill(ROOM.w));
@@ -65,6 +66,9 @@ describe('docs/examples/living-room.json', () => {
     // North wall: the pair of glass doors in the west half, the single outside door in the east
     // half, hinged on its east jamb; both swing into the room.
     const north = openings.filter((o) => side(o) === 'north').sort((p, q) => along(p) - along(q));
+    // The French door's opening is 5'4" x 8 ft (measured).
+    expect([north[0].width, north[0].height]).toEqual([64, 96]);
+    expect(ENTRANCE.width).toBe(64);
     expect(north.map((o) => [o.type, o.sashes ?? 1, o.swing])).toEqual([
       ['door', 2, { hinge: 'a', side: 'right' }],
       ['door', 1, { hinge: 'b', side: 'right' }],
@@ -96,9 +100,20 @@ describe('docs/examples/living-room.json', () => {
     }
   });
 
+  it('has the room beyond the French doors for continuity: a rough shell with block furniture', () => {
+    const face = getFaces(lvl, 'existing').faces.find((x) => x.roomId && lvl.rooms[x.roomId].name.startsWith('Family room'))!;
+    const xs = face.netPolygon.map((p) => p.x);
+    const ys = face.netPolygon.map((p) => p.y);
+    expect([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)].map((v) => Math.round(v * 10) / 10)).toEqual([0, BEYOND.w, BEYOND.y, -6.5]);
+    // Everything in it is a plain block, and nothing stands in the living room itself.
+    const fixtures = Object.values(lvl.fixtures);
+    expect(fixtures.length).toBeGreaterThan(0);
+    expect(fixtures.every((f) => f.kind === 'box' && f.origin.y < 0)).toBe(true);
+  });
+
   it('every saved view stands on open floor, and the checks find no error', () => {
     const world = walkWorld(plan, 'existing', [lid], true);
-    expect(plan.views?.map((v) => v.name)).toEqual(['Facing east', 'Facing south', 'Facing north', 'Facing west']);
+    expect(plan.views?.map((v) => v.name)).toEqual(['Facing east', 'Facing south', 'Facing north', 'Facing west', 'Through the French doors']);
     for (const v of plan.views!) expect(blockedAt(world, v.at, getLevelElevations(plan)[lid].floorTop), v.name).toBe(false);
     expect(getIssues(plan).filter((i) => i.severity === 'error')).toEqual([]);
   });

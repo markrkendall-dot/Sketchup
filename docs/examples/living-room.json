@@ -1,7 +1,7 @@
 {
   "schemaVersion": 10,
   "id": "plan-living-room",
-  "name": "2926 Wesley living room (the shell; openings scaled from photos, not measured)",
+  "name": "2926 Wesley living room (the shell; openings part measured, part scaled from photos)",
   "structures": {
     "house": {
       "id": "house",
@@ -47,13 +47,28 @@
           "id": "b-n4",
           "x": -3.25,
           "y": 140.25
+        },
+        "b-n5": {
+          "id": "b-n5",
+          "x": -3.25,
+          "y": -201.75
+        },
+        "b-n6": {
+          "id": "b-n6",
+          "x": 159.25,
+          "y": -201.75
+        },
+        "b-n7": {
+          "id": "b-n7",
+          "x": 159.25,
+          "y": -3.25
         }
       },
       "walls": {
         "b-w1": {
           "id": "b-w1",
           "a": "b-n1",
-          "b": "b-n2",
+          "b": "b-n7",
           "thickness": 6.5,
           "kind": "exterior",
           "phase": "existing",
@@ -89,29 +104,68 @@
           "phase": "existing",
           "finish": "plain",
           "color": "#f1efe9"
+        },
+        "b-w5": {
+          "id": "b-w5",
+          "a": "b-n1",
+          "b": "b-n5",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w6": {
+          "id": "b-w6",
+          "a": "b-n5",
+          "b": "b-n6",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w7": {
+          "id": "b-w7",
+          "a": "b-n6",
+          "b": "b-n7",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w8": {
+          "id": "b-w8",
+          "a": "b-n7",
+          "b": "b-n2",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
         }
       },
       "openings": {
         "b-o1": {
-          "wallId": "b-w3",
+          "wallId": "b-w5",
           "type": "window",
-          "offset": 204.5,
-          "width": 22,
-          "height": 70,
-          "sill": 37.5,
+          "offset": 145.25,
+          "width": 30,
+          "height": 54,
+          "sill": 36,
           "phase": "existing",
           "lites": {
             "cols": 1,
             "rows": 2
           },
-          "trim": 4.5,
           "id": "b-o1"
         },
         "b-o2": {
           "wallId": "b-w3",
           "type": "window",
-          "offset": 170.25,
-          "width": 22,
+          "offset": 207,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -125,8 +179,8 @@
         "b-o3": {
           "wallId": "b-w3",
           "type": "window",
-          "offset": 136,
-          "width": 22,
+          "offset": 171.75,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -140,8 +194,8 @@
         "b-o4": {
           "wallId": "b-w3",
           "type": "window",
-          "offset": 98.5,
-          "width": 22,
+          "offset": 136.5,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -155,8 +209,8 @@
         "b-o5": {
           "wallId": "b-w3",
           "type": "window",
-          "offset": 64.25,
-          "width": 22,
+          "offset": 98,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -170,8 +224,8 @@
         "b-o6": {
           "wallId": "b-w3",
           "type": "window",
-          "offset": 30,
-          "width": 22,
+          "offset": 62.75,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -183,10 +237,10 @@
           "id": "b-o6"
         },
         "b-o7": {
-          "wallId": "b-w2",
+          "wallId": "b-w3",
           "type": "window",
-          "offset": 37.5,
-          "width": 22,
+          "offset": 27.5,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -200,8 +254,8 @@
         "b-o8": {
           "wallId": "b-w2",
           "type": "window",
-          "offset": 71.75,
-          "width": 22,
+          "offset": 36.5,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -215,8 +269,8 @@
         "b-o9": {
           "wallId": "b-w2",
           "type": "window",
-          "offset": 106,
-          "width": 22,
+          "offset": 71.75,
+          "width": 23,
           "height": 70,
           "sill": 37.5,
           "phase": "existing",
@@ -228,10 +282,25 @@
           "id": "b-o9"
         },
         "b-o10": {
+          "wallId": "b-w2",
+          "type": "window",
+          "offset": 107,
+          "width": 23,
+          "height": 70,
+          "sill": 37.5,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "trim": 4.5,
+          "id": "b-o10"
+        },
+        "b-o11": {
           "wallId": "b-w1",
           "type": "door",
-          "offset": 39.25,
-          "width": 60,
+          "offset": 41.25,
+          "width": 64,
           "height": 96,
           "sill": 0,
           "phase": "existing",
@@ -246,12 +315,12 @@
           "trim": 4.5,
           "sashes": 2,
           "leafColor": "#f1efe9",
-          "id": "b-o10"
+          "id": "b-o11"
         },
-        "b-o11": {
-          "wallId": "b-w1",
+        "b-o12": {
+          "wallId": "b-w8",
           "type": "door",
-          "offset": 210.25,
+          "offset": 47.75,
           "width": 32,
           "height": 96,
           "sill": 0,
@@ -266,9 +335,9 @@
           },
           "trim": 4.5,
           "leafColor": "#f1efe9",
-          "id": "b-o11"
+          "id": "b-o12"
         },
-        "b-o12": {
+        "b-o13": {
           "wallId": "b-w4",
           "type": "passage",
           "offset": 25.25,
@@ -276,11 +345,25 @@
           "height": 36,
           "sill": 0,
           "phase": "existing",
-          "id": "b-o12"
+          "id": "b-o13"
         }
       },
       "rooms": {
         "b-r1": {
+          "name": "Family room (beyond; rough)",
+          "anchor": {
+            "x": 78,
+            "y": -99.25
+          },
+          "wallFinish": "paint",
+          "wallColor": "#d8d4c9",
+          "floorFinish": "boards",
+          "floorColor": "#8f7b68",
+          "ceilingFinish": "paint",
+          "ceilingColor": "#f4f3ee",
+          "id": "b-r1"
+        },
+        "b-r2": {
           "name": "Living Room",
           "anchor": {
             "x": 114,
@@ -292,12 +375,50 @@
           "floorColor": "#3b2a22",
           "ceilingFinish": "paint",
           "ceilingColor": "#f4f3ee",
-          "id": "b-r1"
+          "id": "b-r2"
         }
       },
       "stairs": {},
       "roofs": {
         "b-k1": {
+          "shape": "flat",
+          "outline": [
+            {
+              "x": -3.25,
+              "y": -201.75
+            },
+            {
+              "x": 159.25,
+              "y": -201.75
+            },
+            {
+              "x": 159.25,
+              "y": -3.25
+            },
+            {
+              "x": -3.25,
+              "y": -3.25
+            }
+          ],
+          "ridgeAngle": 0,
+          "pitch": 0,
+          "overhang": 12,
+          "bearingOffset": 0,
+          "thickness": 2.5,
+          "fascia": 7,
+          "phase": "existing",
+          "finish": "metal",
+          "color": "#5b5852",
+          "eave": "open",
+          "rafter": {
+            "depth": 5.5,
+            "spacing": 24
+          },
+          "boardColor": "#5a3a35",
+          "weathering": 0,
+          "id": "b-k1"
+        },
+        "b-k2": {
           "shape": "flat",
           "outline": [
             {
@@ -333,10 +454,187 @@
           },
           "boardColor": "#5a3a35",
           "weathering": 0,
-          "id": "b-k1"
+          "id": "b-k2"
         }
       },
-      "fixtures": {},
+      "fixtures": {
+        "b-c1": {
+          "kind": "box",
+          "label": "Chimney breast",
+          "origin": {
+            "x": 78,
+            "y": -198.5
+          },
+          "direction": 90,
+          "width": 60,
+          "depth": 14,
+          "height": 125.5,
+          "elevation": 0,
+          "frontColor": "#d8d4c9",
+          "phase": "existing",
+          "id": "b-c1"
+        },
+        "b-c2": {
+          "kind": "box",
+          "label": "Fireplace",
+          "origin": {
+            "x": 78,
+            "y": -184.5
+          },
+          "direction": 90,
+          "width": 40,
+          "depth": 1,
+          "height": 34,
+          "elevation": 14,
+          "frontColor": "#2b2a28",
+          "phase": "existing",
+          "id": "b-c2"
+        },
+        "b-c3": {
+          "kind": "box",
+          "label": "Opening to the kitchen",
+          "origin": {
+            "x": 24,
+            "y": -198.5
+          },
+          "direction": 90,
+          "width": 36,
+          "depth": 0.5,
+          "height": 84,
+          "elevation": 0,
+          "frontColor": "#6a5848",
+          "phase": "existing",
+          "id": "b-c3"
+        },
+        "b-c4": {
+          "kind": "box",
+          "label": "Opening to the kitchen",
+          "origin": {
+            "x": 132,
+            "y": -198.5
+          },
+          "direction": 90,
+          "width": 36,
+          "depth": 0.5,
+          "height": 84,
+          "elevation": 0,
+          "frontColor": "#6a5848",
+          "phase": "existing",
+          "id": "b-c4"
+        },
+        "b-c5": {
+          "kind": "box",
+          "label": "Mantel",
+          "origin": {
+            "x": 78,
+            "y": -184.5
+          },
+          "direction": 90,
+          "width": 48,
+          "depth": 7,
+          "height": 4,
+          "elevation": 58,
+          "frontColor": "#6b4a34",
+          "phase": "existing",
+          "id": "b-c5"
+        },
+        "b-c6": {
+          "kind": "box",
+          "label": "Chair",
+          "origin": {
+            "x": 22,
+            "y": -176.5
+          },
+          "direction": 90,
+          "width": 30,
+          "depth": 30,
+          "height": 30,
+          "elevation": 0,
+          "frontColor": "#5f7350",
+          "phase": "existing",
+          "id": "b-c6"
+        },
+        "b-c7": {
+          "kind": "box",
+          "label": "Chair",
+          "origin": {
+            "x": 60,
+            "y": -176.5
+          },
+          "direction": 90,
+          "width": 30,
+          "depth": 30,
+          "height": 30,
+          "elevation": 0,
+          "frontColor": "#5f7350",
+          "phase": "existing",
+          "id": "b-c7"
+        },
+        "b-c8": {
+          "kind": "box",
+          "label": "Coffee table",
+          "origin": {
+            "x": 40,
+            "y": -140.5
+          },
+          "direction": 90,
+          "width": 34,
+          "depth": 34,
+          "height": 16,
+          "elevation": 0,
+          "frontColor": "#7a5a44",
+          "phase": "existing",
+          "id": "b-c8"
+        },
+        "b-c9": {
+          "kind": "box",
+          "label": "Sofa",
+          "origin": {
+            "x": 34,
+            "y": -60
+          },
+          "direction": 270,
+          "width": 64,
+          "depth": 36,
+          "height": 32,
+          "elevation": 0,
+          "frontColor": "#e9e5da",
+          "phase": "existing",
+          "id": "b-c9"
+        },
+        "b-c10": {
+          "kind": "box",
+          "label": "Dining table",
+          "origin": {
+            "x": 128,
+            "y": -124
+          },
+          "direction": 90,
+          "width": 44,
+          "depth": 84,
+          "height": 30,
+          "elevation": 0,
+          "frontColor": "#b5a58f",
+          "phase": "existing",
+          "id": "b-c10"
+        },
+        "b-c11": {
+          "kind": "box",
+          "label": "Bench",
+          "origin": {
+            "x": 88,
+            "y": -82
+          },
+          "direction": 0,
+          "width": 60,
+          "depth": 18,
+          "height": 34,
+          "elevation": 0,
+          "frontColor": "#ddd8cc",
+          "phase": "existing",
+          "id": "b-c11"
+        }
+      },
       "decks": {},
       "floorOpenings": {},
       "staircases": {},
@@ -408,6 +706,17 @@
         "y": 75
       },
       "yaw": 1.5707963267948966,
+      "pitch": -0.05
+    },
+    {
+      "id": "view-5",
+      "name": "Through the French doors",
+      "levelId": "level-b",
+      "at": {
+        "x": 52,
+        "y": 100
+      },
+      "yaw": 0,
       "pitch": -0.05
     }
   ]
