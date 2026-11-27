@@ -49,14 +49,23 @@ describe('docs/examples/living-room.json', () => {
     expect([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)].map((v) => Math.round(v))).toEqual([0, ROOM.w, 0, ROOM.d]);
   });
 
-  it('has six south windows, three east windows, the entrance and outside door on the north wall, and the dog door', () => {
+  it('has six south windows, three east windows, the glass doors and outside door on the north wall, and the dog door', () => {
     const windows = openings.filter((o) => o.type === 'window');
-    expect(windows.filter((o) => side(o) === 'south')).toHaveLength(SOUTH_WINDOWS);
-    expect(windows.filter((o) => side(o) === 'east')).toHaveLength(EAST_WINDOWS);
+    expect(windows.filter((o) => side(o) === 'south')).toHaveLength(SOUTH_WINDOWS.length);
+    expect(windows.filter((o) => side(o) === 'east')).toHaveLength(EAST_WINDOWS.length);
     expect(windows).toHaveLength(9);
-    // North wall: the wide entrance in the west half, the smaller outside door in the east half.
+    // The south windows are two groups of three, mirrored about the middle of the wall; the east three are centred.
+    const mids = (s: 'south' | 'east') => windows.filter((o) => side(o) === s).map(along).sort((p, q) => p - q);
+    expect(mids('south').map((x, i, all) => x + all[5 - i])).toEqual(Array(6).fill(ROOM.w));
+    expect(mids('south')[3] - mids('south')[2]).toBeGreaterThan(mids('south')[1] - mids('south')[0]);
+    expect(mids('east')[1]).toBe(ROOM.d / 2);
+    // North wall: the pair of glass doors in the west half, the single outside door in the east
+    // half, hinged on its east jamb; both swing into the room.
     const north = openings.filter((o) => side(o) === 'north').sort((p, q) => along(p) - along(q));
-    expect(north.map((o) => o.type)).toEqual(['passage', 'door']);
+    expect(north.map((o) => [o.type, o.sashes ?? 1, o.swing])).toEqual([
+      ['door', 2, { hinge: 'a', side: 'right' }],
+      ['door', 1, { hinge: 'b', side: 'right' }],
+    ]);
     expect(along(north[0])).toBeLessThan(ROOM.w / 2);
     expect(along(north[1])).toBeGreaterThan(ROOM.w / 2);
     expect(north[0].width).toBeGreaterThan(north[1].width);
@@ -86,7 +95,7 @@ describe('docs/examples/living-room.json', () => {
 
   it('every saved view stands on open floor, and the checks find no error', () => {
     const world = walkWorld(plan, 'existing', [lid], true);
-    expect(plan.views?.map((v) => v.name)).toEqual(['The south windows', 'The east windows', 'The north wall', 'The west wall and dog door']);
+    expect(plan.views?.map((v) => v.name)).toEqual(['Facing east', 'Facing south', 'Facing north', 'Facing west']);
     for (const v of plan.views!) expect(blockedAt(world, v.at, getLevelElevations(plan)[lid].floorTop), v.name).toBe(false);
     expect(getIssues(plan).filter((i) => i.severity === 'error')).toEqual([]);
   });

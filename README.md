@@ -601,7 +601,8 @@ mail; rebuild and copy it over after changing the starter. The rebuild plan's vi
 `docs/viewer/146-mick-road-rebuild-viewer.html`, the kitchen's, `docs/viewer/kitchen-viewer.html`,
 and the 2926 Wesley living room's, `docs/viewer/living-room-viewer.html` (`npm run build:viewer`
 makes all four). The living room (`scripts/living-plan.ts`) is the shell only so far: the room is
-19 ft by 11'5" as MK gave it, and every opening's size and place is a guess until it is measured.
+19 ft by 11'5" as MK gave it, and the openings are scaled from four photos (two of them in
+`docs/living/photos/`), not measured.
 
 The same two files are also a web site, so a link is enough: https://markrkendall-dot.github.io/Sketchup/
 is the front page (`docs/index.html`, which links the two viewers and says how to look around),
