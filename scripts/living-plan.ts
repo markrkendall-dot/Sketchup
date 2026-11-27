@@ -42,13 +42,30 @@
 // fireplace wall seen from the other side (an opening each side of the chimney breast, drawn as dim panels). Not drawn:
 // the step up to the kitchen's floor in front of that wall, and the outside door at its far right.
 //
+// TWO DRAFT LAYOUTS (design options, in Proposed; MK, 27 Nov 2026: new seating, storage and TV for
+// a comfortable, informal room, built-ins for storage, and he rather likes a U-shaped couch). They
+// are drafts to react to, not designs: sizes are stock sizes, nothing is chosen.
+//   The walls decide a lot. The French doors swing 32" into the room and the dog door is at the west
+//   wall's south end, so the west wall takes a built-in only from 36" to 99" from the north wall.
+//   The outside door swings 32" in at the north-east corner. People cross from one door to the
+//   other along the north wall, so 3 ft stays clear there. The window sills are 37.5" up, so a
+//   sofa back or a seat fits under them. A U-shaped couch needs about 10'8" across its open side:
+//   it fits only open to the north wall (the room is 11'5" deep, too shallow for a U facing west
+//   with the way past it).
+//   A: the U-shaped couch (11'8" x 7') open to the north wall, the TV there between the doors over
+//      a low built-in; a floor-to-ceiling built-in on the west wall, a desk under the south-west
+//      windows, a low shelf under the east windows.
+//   B: the TV in a built-in on the west wall with shelves over it; an L-shaped couch facing it;
+//      bookshelves on the north wall between the doors; a built-in window seat round the south-east
+//      corner with a table (games, crafts, homework).
+//
 // Coordinates: inches, x from the west wall's inside face east, y from the north wall's inside face
 // south. Walls are drawn on centerlines.
 import type { Id, Plan, Vec2 } from '../src/model/types';
 import { createEmptyPlan } from '../src/model/plan';
 import { firstStructure } from '../src/model/structures';
 import { getPlan } from '../src/store/planStore';
-import { addOpeningAt, drawWalls, fixture, label, roof, stableIds, store, win } from './planLib';
+import { addOpeningAt, designOptions, drawWalls, fixture, furnish, label, NEW, roof, stableIds, store, win, workIn } from './planLib';
 
 /** The room's inside faces: 19 ft east to west, 11'5" north to south (MK). */
 export const ROOM = { w: 228, d: 137 };
@@ -100,7 +117,7 @@ function beyond(lid: Id): void {
   // A west window.
   win(lid, { x: -h, y: n + 50 }, 30, 54, 1, 2, { sill: 36 });
   label(lid, 'Family room (beyond; rough)', { x: BEYOND.w / 2, y: n / 2 }, 'existing', { wallFinish: 'paint', wallColor: BEYOND_WALL, floorFinish: 'boards', floorColor: BEYOND_FLOOR, ceilingFinish: 'paint', ceilingColor: '#f4f3ee' });
-  roof(lid, { shape: 'flat', outline: [{ x: -h, y: n - h }, { x: BEYOND.w + h, y: n - h }, { x: BEYOND.w + h, y: -h }, { x: -h, y: -h }], ridgeAngle: 0, pitch: 0, overhang: 12 }, '#5b5852', 0);
+  roof(lid, { shape: 'flat', outline: [{ x: -h, y: n - h }, { x: BEYOND.w + h, y: n - h }, { x: BEYOND.w + h, y: -h }, { x: -h, y: -h }], ridgeAngle: 0, pitch: 0, overhang: 0 }, '#5b5852', 0);
   // Blocks: `at` the middle of the back, `facing` 90 south, 270 north, 0 east.
   const block = (name: string, at: Vec2, facing: number, width: number, depth: number, height: number, color: string, elevation = 0) =>
     fixture(lid, { kind: 'box', label: name, origin: at, direction: facing, width, depth, height, elevation, frontColor: color, phase: 'existing' });
@@ -145,23 +162,92 @@ function room(lid: Id): void {
   // West wall: the dog door, a plain hole at the floor.
   addOpeningAt(lid, { x: -h, y: DOG_DOOR.y }, { type: 'passage', width: DOG_DOOR.width, height: DOG_DOOR.height, sill: 0 });
   label(lid, 'Living Room', { x: ROOM.w / 2, y: ROOM.d / 2 }, 'existing', { wallFinish: 'paint', wallColor: OLIVE, floorFinish: 'boards', floorColor: DARK_FLOOR, ceilingFinish: 'paint', ceilingColor: '#f4f3ee' });
-  roof(lid, { shape: 'flat', outline: box, ridgeAngle: 0, pitch: 0, overhang: 12 }, '#5b5852', 0);
+  roof(lid, { shape: 'flat', outline: box, ridgeAngle: 0, pitch: 0, overhang: 0 }, '#5b5852', 0);
+}
+
+/** The built-ins' paint, their wood tops, and the TV (a 65": 57" x 33"). */
+const BUILT_IN = '#ece8dd';
+const OAK_TOP = '#a8825a';
+const TV = { width: 57, depth: 2.5, height: 33 };
+/** A sectional's seat depth and height. */
+const SEAT = { depth: 38, height: 32 };
+
+/** New work as a plain block: `at` the middle of its back, `facing` 0 east, 90 south, 180 west, 270 north. */
+function built(lid: Id, name: string, at: Vec2, facing: number, width: number, depth: number, height: number, color: string, elevation = 0): Id {
+  return fixture(lid, { kind: 'box', label: name, origin: at, direction: facing, width, depth, height, elevation, frontColor: color, phase: NEW });
+}
+/** Built-in open shelves in the built-ins' paint, from `elevation` up. */
+function shelves(lid: Id, at: Vec2, facing: number, width: number, depth: number, height: number, elevation = 0): Id {
+  return fixture(lid, { kind: 'furniture', piece: 'bookcase', origin: at, direction: facing, width, depth, height, elevation, wood: 'paintedCream', builtIn: true, phase: NEW });
+}
+/** A low built-in cabinet under an oak top, with the TV on the wall over it. */
+function mediaUnit(lid: Id, at: Vec2, facing: number, width: number, depth: number): void {
+  built(lid, 'Media cabinet', at, facing, width, depth, 24, BUILT_IN);
+  built(lid, 'Top', at, facing, width + 1, depth + 0.75, 1, OAK_TOP, 24);
+  built(lid, 'TV', at, facing, TV.width, TV.depth, TV.height, '#1c1c1e', 34);
+}
+const run = (lid: Id, at: Vec2, facing: number, width: number) => furnish(lid, 'sectional', at, facing, { width, depth: SEAT.depth, height: SEAT.height, fabric: 'canvas' });
+
+/** Draft A: the U-shaped couch open to the TV on the north wall; storage on the west wall. */
+function draftA(lid: Id): void {
+  // The TV wall, between the doors' casings (x 74.5 to 187).
+  mediaUnit(lid, { x: 131, y: 0 }, 90, 108, 16);
+  // The U, centred on the TV: x 61..201, its back under the south windows, its ends 36" short of the low built-in.
+  furnish(lid, 'rug', { x: 131, y: 40 }, 90, { width: 150, depth: 94, fabric: 'cream' });
+  run(lid, { x: 131, y: ROOM.d - 1 }, 270, 140);
+  run(lid, { x: 61, y: 75 }, 0, 46);
+  run(lid, { x: 201, y: 75 }, 180, 46);
+  furnish(lid, 'coffeeTable', { x: 131, y: 60 }, 90, { width: 44, depth: 28, wood: 'fumedOak' });
+  // The west wall: closed cabinets under open shelves to 8 ft, between the French door's swing and the dog door.
+  built(lid, 'Cabinets', { x: 0, y: 67.5 }, 0, 63, 16, 30, BUILT_IN);
+  built(lid, 'Top', { x: 0, y: 67.5 }, 0, 63, 16.75, 1, OAK_TOP, 30);
+  shelves(lid, { x: 0, y: 67.5 }, 0, 63, 12, 65, 31);
+  // A desk under the south-west windows, clear of the dog door, and a low shelf under the east windows.
+  furnish(lid, 'desk', { x: 38, y: ROOM.d - 1 }, 270, { width: 40, depth: 22, wood: 'nordicPine' });
+  shelves(lid, { x: ROOM.w, y: 87.5 }, 180, 95, 12, 30);
+}
+
+/** Draft B: the TV in a built-in on the west wall, an L-shaped couch facing it, a window seat and table at the east end. */
+function draftB(lid: Id): void {
+  // The west wall: the low cabinet and TV between the French door's swing and the dog door, shelves over them running on over the dog door.
+  mediaUnit(lid, { x: 0, y: 68 }, 0, 64, 18);
+  shelves(lid, { x: 0, y: 86.5 }, 0, 101, 12, 26, 70);
+  // The north wall between the doors: bookshelves to 7 ft, under the mini-split.
+  shelves(lid, { x: 131, y: 0 }, 90, 104, 12, 84);
+  // The L: its long side facing the TV (x 112..150), its short side under the south windows.
+  furnish(lid, 'rug', { x: 85, y: 46 }, 90, { width: 110, depth: 88, fabric: 'cream' });
+  run(lid, { x: 150, y: 92 }, 180, 90);
+  run(lid, { x: 82, y: ROOM.d - 1 }, 270, 60);
+  furnish(lid, 'coffeeTable', { x: 80, y: 56 }, 90, { width: 40, depth: 28, wood: 'fumedOak' });
+  // The east end: a window seat (18" deep, a cushion on a storage base) under the east windows and round the corner, a table and two chairs.
+  for (const [at, facing, width] of [[{ x: ROOM.w, y: 88 }, 180, 98], [{ x: 185, y: ROOM.d }, 270, 50]] as const) {
+    built(lid, 'Window seat', at, facing, width, 18, 15, BUILT_IN);
+    built(lid, 'Cushion', at, facing, width, 18, 3, '#cfc4a8', 15);
+  }
+  furnish(lid, 'diningTable', { x: 193, y: 56 }, 90, { width: 30, depth: 60, wood: 'nordicPine' });
+  for (const y of [72, 100]) furnish(lid, 'diningChair', { x: 158, y }, 0, { wood: 'nordicPine' });
 }
 
 /** Build the living room plan in the store and return it (the store is left holding it). */
 export function buildLivingPlan(): Plan {
-  store().setPlan(createEmptyPlan('2926 Wesley living room (the shell; openings part measured, part scaled from photos)', 'single'));
+  store().setPlan(createEmptyPlan('2926 Wesley living room (part measured; the layouts are drafts)', 'single'));
   const [lid] = firstStructure(getPlan()).levelOrder;
   room(lid);
-  // Where to stand: one view per photo, in the photos' order.
+  const [a, b] = designOptions(['Draft A: U-shaped couch facing the north wall', 'Draft B: TV on the west wall, window seat']);
+  workIn(a);
+  draftA(lid);
+  workIn(b);
+  draftB(lid);
+  workIn(a);
+  // Where to stand: one view per photo, in the photos' order, each on open floor in both drafts.
   const view = (name: string, at: Vec2, yaw: number) => {
     if (!store().addView({ name, levelId: lid, at, yaw, pitch: -0.05 })) throw new Error(`view ${name} rejected`);
   };
-  view('Facing east', { x: 40, y: 80 }, -Math.PI / 2);
-  view('Facing south', { x: ROOM.w / 2, y: 20 }, Math.PI);
-  view('Facing north', { x: 120, y: ROOM.d - 20 }, 0);
-  view('Facing west', { x: ROOM.w - 50, y: 75 }, Math.PI / 2);
-  view('Through the French doors', { x: ENTRANCE.x + 14, y: 100 }, 0);
+  view('Facing east', { x: 30, y: 70 }, -Math.PI / 2);
+  view('Facing south', { x: 114, y: 28 }, Math.PI);
+  view('Facing north', { x: 40, y: 104 }, 0);
+  view('Facing west', { x: 190, y: 34 }, Math.PI / 2);
+  view('Through the French doors', { x: 38, y: 92 }, 0);
   return getPlan();
 }
 

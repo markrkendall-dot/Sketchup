@@ -1,7 +1,7 @@
 {
   "schemaVersion": 10,
   "id": "plan-living-room",
-  "name": "2926 Wesley living room (the shell; openings part measured, part scaled from photos)",
+  "name": "2926 Wesley living room (part measured; the layouts are drafts)",
   "structures": {
     "house": {
       "id": "house",
@@ -402,7 +402,7 @@
           ],
           "ridgeAngle": 0,
           "pitch": 0,
-          "overhang": 12,
+          "overhang": 0,
           "bearingOffset": 0,
           "thickness": 2.5,
           "fascia": 7,
@@ -440,7 +440,7 @@
           ],
           "ridgeAngle": 0,
           "pitch": 0,
-          "overhang": 12,
+          "overhang": 0,
           "bearingOffset": 0,
           "thickness": 2.5,
           "fascia": 7,
@@ -633,6 +633,561 @@
           "frontColor": "#ddd8cc",
           "phase": "existing",
           "id": "b-c11"
+        },
+        "b-c12": {
+          "kind": "box",
+          "label": "Media cabinet",
+          "origin": {
+            "x": 131,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 108,
+          "depth": 16,
+          "height": 24,
+          "elevation": 0,
+          "frontColor": "#ece8dd",
+          "phase": "new",
+          "id": "b-c12",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c13": {
+          "kind": "box",
+          "label": "Top",
+          "origin": {
+            "x": 131,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 109,
+          "depth": 16.75,
+          "height": 1,
+          "elevation": 24,
+          "frontColor": "#a8825a",
+          "phase": "new",
+          "id": "b-c13",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c14": {
+          "kind": "box",
+          "label": "TV",
+          "origin": {
+            "x": 131,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 57,
+          "depth": 2.5,
+          "height": 33,
+          "elevation": 34,
+          "frontColor": "#1c1c1e",
+          "phase": "new",
+          "id": "b-c14",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c15": {
+          "kind": "furniture",
+          "piece": "rug",
+          "origin": {
+            "x": 131,
+            "y": 40
+          },
+          "direction": 90,
+          "width": 150,
+          "depth": 94,
+          "height": 0.375,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "cream",
+          "id": "b-c15",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c16": {
+          "kind": "furniture",
+          "piece": "sectional",
+          "origin": {
+            "x": 131,
+            "y": 136
+          },
+          "direction": 270,
+          "width": 140,
+          "depth": 38,
+          "height": 32,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "canvas",
+          "id": "b-c16",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c17": {
+          "kind": "furniture",
+          "piece": "sectional",
+          "origin": {
+            "x": 61,
+            "y": 75
+          },
+          "direction": 0,
+          "width": 46,
+          "depth": 38,
+          "height": 32,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "canvas",
+          "id": "b-c17",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c18": {
+          "kind": "furniture",
+          "piece": "sectional",
+          "origin": {
+            "x": 201,
+            "y": 75
+          },
+          "direction": 180,
+          "width": 46,
+          "depth": 38,
+          "height": 32,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "canvas",
+          "id": "b-c18",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c19": {
+          "kind": "furniture",
+          "piece": "coffeeTable",
+          "origin": {
+            "x": 131,
+            "y": 60
+          },
+          "direction": 90,
+          "width": 44,
+          "depth": 28,
+          "height": 18,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "fumedOak",
+          "id": "b-c19",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c20": {
+          "kind": "box",
+          "label": "Cabinets",
+          "origin": {
+            "x": 0,
+            "y": 67.5
+          },
+          "direction": 0,
+          "width": 63,
+          "depth": 16,
+          "height": 30,
+          "elevation": 0,
+          "frontColor": "#ece8dd",
+          "phase": "new",
+          "id": "b-c20",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c21": {
+          "kind": "box",
+          "label": "Top",
+          "origin": {
+            "x": 0,
+            "y": 67.5
+          },
+          "direction": 0,
+          "width": 63,
+          "depth": 16.75,
+          "height": 1,
+          "elevation": 30,
+          "frontColor": "#a8825a",
+          "phase": "new",
+          "id": "b-c21",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c22": {
+          "kind": "furniture",
+          "piece": "bookcase",
+          "origin": {
+            "x": 0,
+            "y": 67.5
+          },
+          "direction": 0,
+          "width": 63,
+          "depth": 12,
+          "height": 65,
+          "elevation": 31,
+          "wood": "paintedCream",
+          "builtIn": true,
+          "phase": "new",
+          "id": "b-c22",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c23": {
+          "kind": "furniture",
+          "piece": "desk",
+          "origin": {
+            "x": 38,
+            "y": 136
+          },
+          "direction": 270,
+          "width": 40,
+          "depth": 22,
+          "height": 30,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "nordicPine",
+          "id": "b-c23",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c24": {
+          "kind": "furniture",
+          "piece": "bookcase",
+          "origin": {
+            "x": 228,
+            "y": 87.5
+          },
+          "direction": 180,
+          "width": 95,
+          "depth": 12,
+          "height": 30,
+          "elevation": 0,
+          "wood": "paintedCream",
+          "builtIn": true,
+          "phase": "new",
+          "id": "b-c24",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c25": {
+          "kind": "box",
+          "label": "Media cabinet",
+          "origin": {
+            "x": 0,
+            "y": 68
+          },
+          "direction": 0,
+          "width": 64,
+          "depth": 18,
+          "height": 24,
+          "elevation": 0,
+          "frontColor": "#ece8dd",
+          "phase": "new",
+          "id": "b-c25",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c26": {
+          "kind": "box",
+          "label": "Top",
+          "origin": {
+            "x": 0,
+            "y": 68
+          },
+          "direction": 0,
+          "width": 65,
+          "depth": 18.75,
+          "height": 1,
+          "elevation": 24,
+          "frontColor": "#a8825a",
+          "phase": "new",
+          "id": "b-c26",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c27": {
+          "kind": "box",
+          "label": "TV",
+          "origin": {
+            "x": 0,
+            "y": 68
+          },
+          "direction": 0,
+          "width": 57,
+          "depth": 2.5,
+          "height": 33,
+          "elevation": 34,
+          "frontColor": "#1c1c1e",
+          "phase": "new",
+          "id": "b-c27",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c28": {
+          "kind": "furniture",
+          "piece": "bookcase",
+          "origin": {
+            "x": 0,
+            "y": 86.5
+          },
+          "direction": 0,
+          "width": 101,
+          "depth": 12,
+          "height": 26,
+          "elevation": 70,
+          "wood": "paintedCream",
+          "builtIn": true,
+          "phase": "new",
+          "id": "b-c28",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c29": {
+          "kind": "furniture",
+          "piece": "bookcase",
+          "origin": {
+            "x": 131,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 104,
+          "depth": 12,
+          "height": 84,
+          "elevation": 0,
+          "wood": "paintedCream",
+          "builtIn": true,
+          "phase": "new",
+          "id": "b-c29",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c30": {
+          "kind": "furniture",
+          "piece": "rug",
+          "origin": {
+            "x": 85,
+            "y": 46
+          },
+          "direction": 90,
+          "width": 110,
+          "depth": 88,
+          "height": 0.375,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "cream",
+          "id": "b-c30",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c31": {
+          "kind": "furniture",
+          "piece": "sectional",
+          "origin": {
+            "x": 150,
+            "y": 92
+          },
+          "direction": 180,
+          "width": 90,
+          "depth": 38,
+          "height": 32,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "canvas",
+          "id": "b-c31",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c32": {
+          "kind": "furniture",
+          "piece": "sectional",
+          "origin": {
+            "x": 82,
+            "y": 136
+          },
+          "direction": 270,
+          "width": 60,
+          "depth": 38,
+          "height": 32,
+          "elevation": 0,
+          "phase": "new",
+          "fabric": "canvas",
+          "id": "b-c32",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c33": {
+          "kind": "furniture",
+          "piece": "coffeeTable",
+          "origin": {
+            "x": 80,
+            "y": 56
+          },
+          "direction": 90,
+          "width": 40,
+          "depth": 28,
+          "height": 18,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "fumedOak",
+          "id": "b-c33",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c34": {
+          "kind": "box",
+          "label": "Window seat",
+          "origin": {
+            "x": 228,
+            "y": 88
+          },
+          "direction": 180,
+          "width": 98,
+          "depth": 18,
+          "height": 15,
+          "elevation": 0,
+          "frontColor": "#ece8dd",
+          "phase": "new",
+          "id": "b-c34",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c35": {
+          "kind": "box",
+          "label": "Cushion",
+          "origin": {
+            "x": 228,
+            "y": 88
+          },
+          "direction": 180,
+          "width": 98,
+          "depth": 18,
+          "height": 3,
+          "elevation": 15,
+          "frontColor": "#cfc4a8",
+          "phase": "new",
+          "id": "b-c35",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c36": {
+          "kind": "box",
+          "label": "Window seat",
+          "origin": {
+            "x": 185,
+            "y": 137
+          },
+          "direction": 270,
+          "width": 50,
+          "depth": 18,
+          "height": 15,
+          "elevation": 0,
+          "frontColor": "#ece8dd",
+          "phase": "new",
+          "id": "b-c36",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c37": {
+          "kind": "box",
+          "label": "Cushion",
+          "origin": {
+            "x": 185,
+            "y": 137
+          },
+          "direction": 270,
+          "width": 50,
+          "depth": 18,
+          "height": 3,
+          "elevation": 15,
+          "frontColor": "#cfc4a8",
+          "phase": "new",
+          "id": "b-c37",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c38": {
+          "kind": "furniture",
+          "piece": "diningTable",
+          "origin": {
+            "x": 193,
+            "y": 56
+          },
+          "direction": 90,
+          "width": 30,
+          "depth": 60,
+          "height": 30,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "nordicPine",
+          "id": "b-c38",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c39": {
+          "kind": "furniture",
+          "piece": "diningChair",
+          "origin": {
+            "x": 158,
+            "y": 72
+          },
+          "direction": 0,
+          "width": 18,
+          "depth": 18,
+          "height": 38,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "nordicPine",
+          "id": "b-c39",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c40": {
+          "kind": "furniture",
+          "piece": "diningChair",
+          "origin": {
+            "x": 158,
+            "y": 100
+          },
+          "direction": 0,
+          "width": 18,
+          "depth": 18,
+          "height": 38,
+          "elevation": 0,
+          "phase": "new",
+          "wood": "nordicPine",
+          "id": "b-c40",
+          "optionIds": [
+            "option-b"
+          ]
         }
       },
       "decks": {},
@@ -660,7 +1215,11 @@
   "options": [
     {
       "id": "option-a",
-      "name": "Option A"
+      "name": "Draft A: U-shaped couch facing the north wall"
+    },
+    {
+      "id": "option-b",
+      "name": "Draft B: TV on the west wall, window seat"
     }
   ],
   "views": [
@@ -669,8 +1228,8 @@
       "name": "Facing east",
       "levelId": "level-b",
       "at": {
-        "x": 40,
-        "y": 80
+        "x": 30,
+        "y": 70
       },
       "yaw": -1.5707963267948966,
       "pitch": -0.05
@@ -681,7 +1240,7 @@
       "levelId": "level-b",
       "at": {
         "x": 114,
-        "y": 20
+        "y": 28
       },
       "yaw": 3.141592653589793,
       "pitch": -0.05
@@ -691,8 +1250,8 @@
       "name": "Facing north",
       "levelId": "level-b",
       "at": {
-        "x": 120,
-        "y": 117
+        "x": 40,
+        "y": 104
       },
       "yaw": 0,
       "pitch": -0.05
@@ -702,8 +1261,8 @@
       "name": "Facing west",
       "levelId": "level-b",
       "at": {
-        "x": 178,
-        "y": 75
+        "x": 190,
+        "y": 34
       },
       "yaw": 1.5707963267948966,
       "pitch": -0.05
@@ -713,8 +1272,8 @@
       "name": "Through the French doors",
       "levelId": "level-b",
       "at": {
-        "x": 52,
-        "y": 100
+        "x": 38,
+        "y": 92
       },
       "yaw": 0,
       "pitch": -0.05

@@ -48,6 +48,7 @@ export const FURNITURE: Record<FurniturePiece, FurnitureSpec> = {
   diningChair: spec({ label: 'Dining chair', category: 'Seating', size: { width: 18, depth: 18, height: 38 }, min: { width: 14, depth: 14, height: 30 }, wood: 'hickory', placement: 'free', uses: { fabric: false } }),
   deskChair: spec({ label: 'Desk chair', category: 'Seating', size: { width: 18, depth: 18, height: 38 }, min: { width: 14, depth: 14, height: 30 }, wood: 'hickory', placement: 'free', uses: { fabric: false } }),
   sofa: spec({ label: 'Sofa', category: 'Seating', size: { width: 84, depth: 36, height: 34 }, min: { width: 48, depth: 28, height: 26 }, wood: 'peeledLog', fabric: 'buffaloRed', placement: 'free' }),
+  sectional: spec({ label: 'Sectional run', category: 'Seating', size: { width: 96, depth: 38, height: 32 }, min: { width: 24, depth: 28, height: 24 }, wood: 'fumedOak', fabric: 'canvas', placement: 'free', uses: { wood: false } }),
   armchair: spec({ label: 'Armchair', category: 'Seating', size: { width: 34, depth: 34, height: 34 }, min: { width: 26, depth: 26, height: 26 }, wood: 'peeledLog', fabric: 'woolPlaid', placement: 'free' }),
   rocker: spec({ label: 'Rocking chair', category: 'Seating', size: { width: 24, depth: 34, height: 42 }, min: { width: 18, depth: 26, height: 34 }, wood: 'hickory', placement: 'free', uses: { fabric: false } }),
   stool: spec({ label: 'Counter stool', category: 'Seating', size: { width: 16, depth: 16, height: 25 }, min: { width: 12, depth: 12, height: 16 }, wood: 'hickory', placement: 'free', uses: { fabric: false } }),

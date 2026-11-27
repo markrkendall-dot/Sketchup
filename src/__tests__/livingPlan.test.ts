@@ -3,7 +3,9 @@ import { BEYOND, buildLivingJson, CEILING, EAST_WINDOWS, ENTRANCE, ROOM, SOUTH_W
 import living from '../../docs/examples/living-room.json';
 import { getIssues } from '../derive/checks';
 import { getLevelElevations } from '../derive/levels';
+import { viewPlanOf } from '../derive/optionView';
 import { getFaces } from '../derive/rooms';
+import { fixtureOutline } from '../derive/casework';
 import { migrate } from '../model/plan';
 import { firstStructure } from '../model/structures';
 import type { Opening, Plan } from '../model/types';
@@ -106,15 +108,45 @@ describe('docs/examples/living-room.json', () => {
     const ys = face.netPolygon.map((p) => p.y);
     expect([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)].map((v) => Math.round(v * 10) / 10)).toEqual([0, BEYOND.w, BEYOND.y, -6.5]);
     // Everything in it is a plain block, and nothing stands in the living room itself.
-    const fixtures = Object.values(lvl.fixtures);
+    const fixtures = Object.values(lvl.fixtures).filter((f) => f.phase === 'existing');
     expect(fixtures.length).toBeGreaterThan(0);
     expect(fixtures.every((f) => f.kind === 'box' && f.origin.y < 0)).toBe(true);
   });
 
-  it('every saved view stands on open floor, and the checks find no error', () => {
-    const world = walkWorld(plan, 'existing', [lid], true);
+  it('has two draft layouts: a U of three sectional runs facing the north wall, an L of two facing the west wall', () => {
+    expect(plan.options.map((o) => o.id)).toEqual(['option-a', 'option-b']);
+    const [a, b] = plan.options.map((o) => viewPlanOf(plan, o.id).levels[lid]);
+    const fresh = (l: typeof lvl) => Object.values(l.fixtures).filter((f) => f.phase === 'new');
+    const runs = (l: typeof lvl) => fresh(l).filter((f) => f.piece === 'sectional');
+    expect([runs(a).length, runs(b).length]).toEqual([3, 2]);
+    // Everything new stands inside the room's faces, and the TV is on the north wall in A, the west wall in B.
+    for (const l of [a, b]) for (const f of fresh(l)) for (const p of fixtureOutline(f)) expect(p.x > -0.01 && p.x < ROOM.w + 0.01 && p.y > -0.01 && p.y < ROOM.d + 0.01, `${f.label ?? f.piece}`).toBe(true);
+    const tv = (l: typeof lvl) => fresh(l).find((f) => f.label === 'TV')!.origin;
+    expect([tv(a).y, tv(b).x]).toEqual([0, 0]);
+    // The doors' swings (32" into the room at the north-west and north-east corners) and the dog door's corner stay clear of everything but rugs.
+    const clear = (l: typeof lvl, x0: number, x1: number, y0: number, y1: number) =>
+      fresh(l).filter((f) => f.piece !== 'rug').every((f) => {
+        const o = fixtureOutline(f);
+        return Math.max(...o.map((p) => p.x)) <= x0 || Math.min(...o.map((p) => p.x)) >= x1 || Math.max(...o.map((p) => p.y)) <= y0 || Math.min(...o.map((p) => p.y)) >= y1 || f.elevation >= 60;
+      });
+    for (const l of [a, b]) {
+      expect(clear(l, 6, 70, 0, 34)).toBe(true);
+      expect(clear(l, 191, 224, 0, 34)).toBe(true);
+      expect(clear(l, 0, 16, 101, 129)).toBe(true);
+      // The way along the north wall from door to door: 3 ft clear of the seating.
+      expect(runs(l).every((f) => Math.min(...fixtureOutline(f).map((p) => p.y)) >= 46)).toBe(true);
+    }
+  });
+
+  it('every saved view stands on open floor in both drafts, and the checks find no error', () => {
     expect(plan.views?.map((v) => v.name)).toEqual(['Facing east', 'Facing south', 'Facing north', 'Facing west', 'Through the French doors']);
-    for (const v of plan.views!) expect(blockedAt(world, v.at, getLevelElevations(plan)[lid].floorTop), v.name).toBe(false);
-    expect(getIssues(plan).filter((i) => i.severity === 'error')).toEqual([]);
+    for (const o of plan.options) {
+      const p = viewPlanOf(plan, o.id);
+      for (const vm of ['existing', 'proposed'] as const) {
+        const world = walkWorld(p, vm, [lid], true);
+        for (const v of plan.views!) expect(blockedAt(world, v.at, getLevelElevations(p)[lid].floorTop), `${v.name} in ${o.id} ${vm}`).toBe(false);
+      }
+      expect(getIssues(p).filter((i) => i.severity === 'error')).toEqual([]);
+    }
   });
 });

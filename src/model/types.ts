@@ -375,6 +375,7 @@ export type FurniturePiece =
   | 'diningTable'
   | 'diningChair'
   | 'sofa'
+  | 'sectional'
   | 'armchair'
   | 'rocker'
   | 'coffeeTable'

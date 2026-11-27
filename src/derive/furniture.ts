@@ -270,6 +270,22 @@ const RECIPES: Record<FurniturePiece, (b: Builder, x: Dims) => void> = {
   sofa(b, x) {
     upholstered(b, x);
   },
+  sectional(b, x) {
+    // One armless run of a modern sectional, all fabric: a plinth to the floor, seat cushions about
+    // 30" wide, a row of back cushions along the back. Runs set end to back make an L or a U.
+    const H = x.y1 - x.y0;
+    const seatTop = x.y0 + Math.min(17, H * 0.55);
+    const backD = Math.min(9, x.D / 4);
+    b.box('fabric', -x.hw, x.hw, 0, x.D - 1, x.y0 + 1, seatTop - 5, 's');
+    b.box('fabric', -x.hw, x.hw, 0, backD - 2, seatTop - 5, x.y1 - 3, 's');
+    const n = Math.max(1, Math.round((2 * x.hw) / 30));
+    const cw = (2 * x.hw) / n;
+    for (let i = 0; i < n; i++) {
+      const s0 = -x.hw + i * cw;
+      b.box('fabric', s0 + 0.25, s0 + cw - 0.25, backD, x.D, seatTop - 5, seatTop, 's');
+      b.box('fabric', s0 + 0.5, s0 + cw - 0.5, backD - 2, backD + 4, seatTop, x.y1, 's');
+    }
+  },
   armchair(b, x) {
     upholstered(b, x);
   },
@@ -544,6 +560,16 @@ export function furnitureSymbol(f: Fixture): FurnitureSymbol {
       for (let i = 1; i < n; i++) {
         const s = -inner + (2 * inner * i) / n;
         line(s, backD, s, D - 1);
+      }
+      break;
+    }
+    case 'sectional': {
+      const backD = Math.min(9, D / 4);
+      rect(-hw, hw, backD, D);
+      const n = Math.max(1, Math.round(f.width / 30));
+      for (let i = 1; i < n; i++) {
+        const s = -hw + (f.width * i) / n;
+        line(s, backD, s, D);
       }
       break;
     }

@@ -38,7 +38,7 @@ What it draws:
   the plan, in 3D and in the exports; also the toolbar's and the 3D bar's **Furniture** buttons).
   The **Furniture** tool (**Shift+C**) places a piece from a catalogue: beds (twin, full, queen,
   king), nightstands, dressers, chests, bookcases, trunks, a desk and desk chair, dining, coffee and
-  side tables, ladder-back dining chairs, a log sofa and armchair, a rocker, a bench, an Adirondack
+  side tables, ladder-back dining chairs, a log sofa and armchair, an upholstered sectional run (set runs end to back for an L or a U), a rocker, a bench, an Adirondack
   chair, a floor lamp, rugs. Each is built to its size from logs or sawn stock in a wood (Nordic
   pine, hickory, peeled log, log with bark, fumed oak, painted green, red or cream) and a fabric
   (buffalo check, point blanket, wool plaid, canvas, leather, a Navajo or braided rug); a bed, a
@@ -603,7 +603,9 @@ and the 2926 Wesley living room's, `docs/viewer/living-room-viewer.html` (`npm r
 makes all four). The living room (`scripts/living-plan.ts`) is the shell only so far: the room is
 19 ft by 11'5" as MK gave it, with the ceiling, the windows and the French door measured and the rest scaled from
 the photos (three of them in `docs/living/photos/`). The room beyond the French doors is a rough
-guess in plain blocks, there for continuity through the doors' glass.
+guess in plain blocks, there for continuity through the doors' glass. In Proposed it has two draft
+layouts to flip between: a U-shaped couch facing the TV on the north wall, or the TV in a built-in
+on the west wall with an L-shaped couch and a window seat.
 
 The same two files are also a web site, so a link is enough: https://markrkendall-dot.github.io/Sketchup/
 is the front page (`docs/index.html`, which links the two viewers and says how to look around),
