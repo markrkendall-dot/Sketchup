@@ -11,11 +11,12 @@
 ## Generated files
 
 `docs/examples/146-mick-road.json`, `docs/examples/146-mick-road-rebuild.json`,
-`docs/examples/kitchen.json` and the three viewers `docs/viewer/146-mick-road-viewer.html`,
-`docs/viewer/146-mick-road-rebuild-viewer.html` and `docs/viewer/kitchen-viewer.html` are
-generated from `scripts/example-plan.ts`, `scripts/rebuild-plan.ts`, `scripts/kitchen-plan.ts` (all
-on `scripts/planLib.ts`) and the app. After a merge or rebase, do not hand-merge their conflicts: take either side, then
-regenerate them.
+`docs/examples/kitchen.json`, `docs/examples/living-room.json` and the four viewers
+`docs/viewer/146-mick-road-viewer.html`, `docs/viewer/146-mick-road-rebuild-viewer.html`,
+`docs/viewer/kitchen-viewer.html` and `docs/viewer/living-room-viewer.html` are generated from
+`scripts/example-plan.ts`, `scripts/rebuild-plan.ts`, `scripts/kitchen-plan.ts`,
+`scripts/living-plan.ts` (all on `scripts/planLib.ts`) and the app. After a merge or rebase, do not
+hand-merge their conflicts: take either side, then regenerate them.
 
 ```
 npm run build:example
@@ -23,6 +24,7 @@ npm run build:viewer
 cp dist-viewer/146-mick-road-viewer.html docs/viewer/146-mick-road-viewer.html
 cp dist-viewer/146-mick-road-rebuild-viewer.html docs/viewer/146-mick-road-rebuild-viewer.html
 cp dist-viewer/kitchen-viewer.html docs/viewer/kitchen-viewer.html
+cp dist-viewer/living-room-viewer.html docs/viewer/living-room-viewer.html
 ```
 
 ## Before pushing

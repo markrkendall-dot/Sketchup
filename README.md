@@ -598,8 +598,10 @@ it from the editor and run `node scripts/build-viewer.mjs that-plan.json` after 
 A built copy of the starter's viewer is kept at `docs/viewer/146-mick-road-viewer.html` so it can
 be downloaded from GitHub (the download button on the file's page) and passed on by AirDrop or
 mail; rebuild and copy it over after changing the starter. The rebuild plan's viewer is beside it,
-`docs/viewer/146-mick-road-rebuild-viewer.html`, and the kitchen's, `docs/viewer/kitchen-viewer.html`
-(`npm run build:viewer` makes all three).
+`docs/viewer/146-mick-road-rebuild-viewer.html`, the kitchen's, `docs/viewer/kitchen-viewer.html`,
+and the 2926 Wesley living room's, `docs/viewer/living-room-viewer.html` (`npm run build:viewer`
+makes all four). The living room (`scripts/living-plan.ts`) is the shell only so far: the room is
+19 ft by 11'5" as MK gave it, and every opening's size and place is a guess until it is measured.
 
 The same two files are also a web site, so a link is enough: https://markrkendall-dot.github.io/Sketchup/
 is the front page (`docs/index.html`, which links the two viewers and says how to look around),

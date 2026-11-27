@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 10,
+  "id": "plan-living-room",
+  "name": "2926 Wesley living room (the shell; sizes of openings are guesses)",
+  "structures": {
+    "house": {
+      "id": "house",
+      "name": "House",
+      "kind": "house",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "baseFloorElevation": 0,
+      "levelOrder": [
+        "level-b"
+      ]
+    }
+  },
+  "structureOrder": [
+    "house"
+  ],
+  "levels": {
+    "level-b": {
+      "id": "level-b",
+      "name": "Main Floor",
+      "wallHeight": 108,
+      "floorThickness": 12,
+      "nodes": {
+        "b-n1": {
+          "id": "b-n1",
+          "x": -3.25,
+          "y": -3.25
+        },
+        "b-n2": {
+          "id": "b-n2",
+          "x": 231.25,
+          "y": -3.25
+        },
+        "b-n3": {
+          "id": "b-n3",
+          "x": 231.25,
+          "y": 140.25
+        },
+        "b-n4": {
+          "id": "b-n4",
+          "x": -3.25,
+          "y": 140.25
+        }
+      },
+      "walls": {
+        "b-w1": {
+          "id": "b-w1",
+          "a": "b-n1",
+          "b": "b-n2",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w2": {
+          "id": "b-w2",
+          "a": "b-n2",
+          "b": "b-n3",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w3": {
+          "id": "b-w3",
+          "a": "b-n3",
+          "b": "b-n4",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        },
+        "b-w4": {
+          "id": "b-w4",
+          "a": "b-n4",
+          "b": "b-n1",
+          "thickness": 6.5,
+          "kind": "exterior",
+          "phase": "existing",
+          "finish": "plain",
+          "color": "#f1efe9"
+        }
+      },
+      "openings": {
+        "b-o1": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 212.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o1"
+        },
+        "b-o2": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 174.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o2"
+        },
+        "b-o3": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 136.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o3"
+        },
+        "b-o4": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 98.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o4"
+        },
+        "b-o5": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 60.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o5"
+        },
+        "b-o6": {
+          "wallId": "b-w3",
+          "type": "window",
+          "offset": 22.25,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o6"
+        },
+        "b-o7": {
+          "wallId": "b-w2",
+          "type": "window",
+          "offset": 26.083,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o7"
+        },
+        "b-o8": {
+          "wallId": "b-w2",
+          "type": "window",
+          "offset": 71.75,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o8"
+        },
+        "b-o9": {
+          "wallId": "b-w2",
+          "type": "window",
+          "offset": 117.417,
+          "width": 28,
+          "height": 60,
+          "sill": 24,
+          "phase": "existing",
+          "lites": {
+            "cols": 1,
+            "rows": 2
+          },
+          "id": "b-o9"
+        },
+        "b-o10": {
+          "wallId": "b-w1",
+          "type": "passage",
+          "offset": 45.25,
+          "width": 72,
+          "height": 84,
+          "sill": 0,
+          "phase": "existing",
+          "id": "b-o10"
+        },
+        "b-o11": {
+          "wallId": "b-w1",
+          "type": "door",
+          "offset": 207.25,
+          "width": 32,
+          "height": 80,
+          "sill": 0,
+          "phase": "existing",
+          "swing": {
+            "hinge": "a",
+            "side": "right"
+          },
+          "leafColor": "#f1efe9",
+          "id": "b-o11"
+        },
+        "b-o12": {
+          "wallId": "b-w4",
+          "type": "passage",
+          "offset": 21.25,
+          "width": 24,
+          "height": 36,
+          "sill": 0,
+          "phase": "existing",
+          "id": "b-o12"
+        }
+      },
+      "rooms": {
+        "b-r1": {
+          "name": "Living Room",
+          "anchor": {
+            "x": 114,
+            "y": 68.5
+          },
+          "wallFinish": "paint",
+          "wallColor": "#e6e3da",
+          "floorFinish": "boards",
+          "floorColor": "#8c6f50",
+          "ceilingFinish": "paint",
+          "ceilingColor": "#f4f3ee",
+          "id": "b-r1"
+        }
+      },
+      "stairs": {},
+      "roofs": {
+        "b-k1": {
+          "shape": "flat",
+          "outline": [
+            {
+              "x": -3.25,
+              "y": -3.25
+            },
+            {
+              "x": 231.25,
+              "y": -3.25
+            },
+            {
+              "x": 231.25,
+              "y": 140.25
+            },
+            {
+              "x": -3.25,
+              "y": 140.25
+            }
+          ],
+          "ridgeAngle": 0,
+          "pitch": 0,
+          "overhang": 12,
+          "bearingOffset": 0,
+          "thickness": 2.5,
+          "fascia": 7,
+          "phase": "existing",
+          "finish": "metal",
+          "color": "#5b5852",
+          "eave": "open",
+          "rafter": {
+            "depth": 5.5,
+            "spacing": 24
+          },
+          "boardColor": "#5a3a35",
+          "weathering": 0,
+          "id": "b-k1"
+        }
+      },
+      "fixtures": {},
+      "decks": {},
+      "floorOpenings": {},
+      "staircases": {},
+      "joistZones": {},
+      "members": {}
+    }
+  },
+  "settings": {
+    "snapGrid": 1,
+    "displayGrid": 12,
+    "precisionDenominator": 16,
+    "defaultExteriorThickness": 6.5,
+    "defaultInteriorThickness": 4.5
+  },
+  "site": {
+    "northAngle": 0,
+    "gradePoints": {},
+    "columns": {},
+    "surfaces": {},
+    "fences": {}
+  },
+  "modifiedAt": "2026-01-01T00:00:00.000Z",
+  "options": [
+    {
+      "id": "option-a",
+      "name": "Option A"
+    }
+  ],
+  "views": [
+    {
+      "id": "view-1",
+      "name": "The south windows",
+      "levelId": "level-b",
+      "at": {
+        "x": 114,
+        "y": 30
+      },
+      "yaw": 3.141592653589793,
+      "pitch": -0.05
+    },
+    {
+      "id": "view-2",
+      "name": "The east windows",
+      "levelId": "level-b",
+      "at": {
+        "x": 60,
+        "y": 68.5
+      },
+      "yaw": -1.5707963267948966,
+      "pitch": -0.05
+    },
+    {
+      "id": "view-3",
+      "name": "The north wall",
+      "levelId": "level-b",
+      "at": {
+        "x": 114,
+        "y": 113
+      },
+      "yaw": 0,
+      "pitch": -0.05
+    },
+    {
+      "id": "view-4",
+      "name": "The west wall and dog door",
+      "levelId": "level-b",
+      "at": {
+        "x": 168,
+        "y": 68.5
+      },
+      "yaw": 1.5707963267948966,
+      "pitch": -0.05
+    }
+  ]
+}
