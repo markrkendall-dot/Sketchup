@@ -30,7 +30,46 @@ Openings are inside the trim. These answer items 1 to 6, 9 to 15, 17 and most of
 - East run: the refrigerator's north side is 112" from the north wall. The cooktop's north edge is
   50.5" from the north wall and its south edge 25" from the refrigerator (so 36.5" wide). Gas is under it.
 
+## Scanned (MK, 27 Nov 2026)
+
+A LiDAR room scan of the whole downstairs. The file is MK's and is not in this repository (it is
+his house and the repository is public). Sizes are above the kitchen floor; the scan's boxes are
+good to an inch or two and its openings include the trim, so the tape wins where both exist.
+
+- Agrees with the tape: the room 27'5.5" long; the refrigerator's north side 112.0" from the north
+  wall; the west run 100.7" long; the pantry's south wall 58.8" from the north wall and its east
+  wall 59.7" from the west wall; the counters 37.4" high; the ceiling 108.9".
+- Disagrees: the room is 161" wide in the scan. Its east wall is one plane fitted to the bare wall
+  at the dining end, and the cabinets' backs, the north window and the oven tower all sit 5" inside
+  it, 156" from the west wall as taped. So either the east wall steps back about 5" near the
+  refrigerator or the scan is out there. **Tape the width at the dining end.**
+- Refrigerator (item 23): 37" wide, 34" deep with its doors, 71" high.
+- Wall cabinets (item 20): underside 52", door tops about 96" (photo 04), the crown box to 107"; 14"
+  to 16" deep with the crown; over the hood from 77", over the refrigerator from 72". Along the
+  east wall they end 51", 85", 111" and 149" from the north wall.
+- Oven tower (item 19): 26" to 28" deep, to 107" with its crown. (31.5" wide in the scan; taped 34.5".)
+- Pantry (item 12): the south wall runs 30" from the west wall to the diagonal.
+- Cart (item 33): 30" x 45", top at 36.5", standing beside the refrigerator.
+- Dishwasher (item 27): against the pantry's wall (the scan's box is 28" wide; taken as 24").
+- Cooktop: 32" x 23" in the scan, 54" to 86" from the north wall (taped 50.5" to 87").
+- East wall's small window: its trim 113" to 143" from the fireplace wall, so centred 128" (taped "about 9 ft").
+- Fireplace wall (item 8): a chimney block 72" wide in the middle of the room (41" from the west
+  wall), 24.5" deep beyond the 27'6" line, the fireplace seen through from both sides. A passage
+  each side of it, 41" wide on the west; the scan closes the east one with a wall that photo 03
+  shows open. The living room beyond is about 16" lower (MK: yes, it is sunken), so the steps are
+  in those passages. **Measure the passages (width, height) and the steps (how many, rise, tread).**
+- Dining end, for scale: on the east wall a shelf unit 26" wide and 76" high, then a console 54" x
+  22" x 33" under the small window; on the west wall by the fireplace a sideboard 35" x 21" x 35"
+  and a drinks refrigerator 22" x 24" x 32"; the table about 5'8" from the fireplace wall.
+- Not in the scan: the west wall's window at the dining end (its shade was down), the sink, the
+  hood, the lights, outlets and vents.
+
 ## Still to measure
+
+After the scan: items 21, 22 (the opening, if the refrigerator is to be boxed in), 25, 26, 28 to
+32, the decisions 34 to 37, the width at the dining end, and the fireplace passages and steps.
+Before it, the list read:
+
 
 Items 7 (no step: see Floor above), 8, 16 (answered: nothing), 20 to 23, 25 to 33, and the decisions, 34 to 37
 (35 in part: the pantry can go). Also the tower's depth and height, and how far the pantry's south

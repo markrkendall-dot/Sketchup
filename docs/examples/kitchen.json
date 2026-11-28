@@ -55,7 +55,7 @@
         },
         "b-n6": {
           "id": "b-n6",
-          "x": 30.5,
+          "x": 27.5,
           "y": 57.5
         },
         "b-n7": {
@@ -168,7 +168,7 @@
         "b-o1": {
           "wallId": "b-w7",
           "type": "door",
-          "offset": 18.209,
+          "offset": 19.289,
           "width": 28,
           "height": 81,
           "sill": 0,
@@ -258,7 +258,7 @@
         "b-o7": {
           "wallId": "b-w2",
           "type": "window",
-          "offset": 214,
+          "offset": 205.25,
           "width": 22.5,
           "height": 22.5,
           "sill": 67.5,
@@ -272,9 +272,9 @@
         "b-o8": {
           "wallId": "b-w3",
           "type": "passage",
-          "offset": 135.25,
-          "width": 36,
-          "height": 84,
+          "offset": 138.25,
+          "width": 40,
+          "height": 92,
           "sill": 0,
           "phase": "existing",
           "id": "b-o8"
@@ -282,9 +282,9 @@
         "b-o9": {
           "wallId": "b-w3",
           "type": "passage",
-          "offset": 27.25,
-          "width": 36,
-          "height": 84,
+          "offset": 24.25,
+          "width": 40,
+          "height": 92,
           "sill": 0,
           "phase": "existing",
           "id": "b-o9"
@@ -432,7 +432,7 @@
           },
           "direction": 90,
           "width": 34.5,
-          "depth": 25,
+          "depth": 26,
           "height": 96,
           "elevation": 0,
           "phase": "demo",
@@ -443,6 +443,25 @@
           ]
         },
         "b-c5": {
+          "kind": "box",
+          "label": "Crown box",
+          "origin": {
+            "x": 75.75,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 34.5,
+          "depth": 27,
+          "height": 11,
+          "elevation": 96,
+          "phase": "demo",
+          "id": "b-c5",
+          "optionIds": [
+            "option-a",
+            "option-b"
+          ]
+        },
+        "b-c6": {
           "kind": "base",
           "origin": {
             "x": 106.5,
@@ -454,13 +473,13 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "demo",
-          "id": "b-c5",
+          "id": "b-c6",
           "optionIds": [
             "option-a",
             "option-b"
           ]
         },
-        "b-c6": {
+        "b-c7": {
           "kind": "cornerBase",
           "origin": {
             "x": 138,
@@ -472,13 +491,13 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "demo",
-          "id": "b-c6",
+          "id": "b-c7",
           "optionIds": [
             "option-a",
             "option-b"
           ]
         },
-        "b-c7": {
+        "b-c8": {
           "kind": "base",
           "origin": {
             "x": 156,
@@ -491,24 +510,6 @@
           "elevation": 0,
           "drawers": 4,
           "phase": "demo",
-          "id": "b-c7",
-          "optionIds": [
-            "option-a",
-            "option-b"
-          ]
-        },
-        "b-c8": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 68.75
-          },
-          "direction": 180,
-          "width": 36,
-          "depth": 24,
-          "height": 35.5,
-          "elevation": 0,
-          "phase": "demo",
           "id": "b-c8",
           "optionIds": [
             "option-a",
@@ -519,10 +520,10 @@
           "kind": "base",
           "origin": {
             "x": 156,
-            "y": 91.25
+            "y": 68.75
           },
           "direction": 180,
-          "width": 9,
+          "width": 36,
           "depth": 24,
           "height": 35.5,
           "elevation": 0,
@@ -537,10 +538,10 @@
           "kind": "base",
           "origin": {
             "x": 156,
-            "y": 103.875
+            "y": 91.25
           },
           "direction": 180,
-          "width": 16.25,
+          "width": 9,
           "depth": 24,
           "height": 35.5,
           "elevation": 0,
@@ -552,6 +553,24 @@
           ]
         },
         "b-c11": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
+            "y": 103.875
+          },
+          "direction": 180,
+          "width": 16.25,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "phase": "demo",
+          "id": "b-c11",
+          "optionIds": [
+            "option-a",
+            "option-b"
+          ]
+        },
+        "b-c12": {
           "kind": "cooktop",
           "origin": {
             "x": 154,
@@ -563,13 +582,13 @@
           "height": 1.5,
           "elevation": 37,
           "phase": "demo",
-          "id": "b-c11",
+          "id": "b-c12",
           "optionIds": [
             "option-a",
             "option-b"
           ]
         },
-        "b-c12": {
+        "b-c13": {
           "kind": "hood",
           "origin": {
             "x": 156,
@@ -578,26 +597,8 @@
           "direction": 180,
           "width": 36,
           "depth": 20,
-          "height": 12,
-          "elevation": 66,
-          "phase": "demo",
-          "id": "b-c12",
-          "optionIds": [
-            "option-a",
-            "option-b"
-          ]
-        },
-        "b-c13": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 13
-          },
-          "direction": 180,
-          "width": 26,
-          "depth": 13,
-          "height": 42,
-          "elevation": 54,
+          "height": 19,
+          "elevation": 58,
           "phase": "demo",
           "id": "b-c13",
           "optionIds": [
@@ -609,13 +610,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 38.375
+            "y": 13
           },
           "direction": 180,
-          "width": 24.75,
+          "width": 26,
           "depth": 13,
-          "height": 42,
-          "elevation": 54,
+          "height": 44,
+          "elevation": 52,
           "phase": "demo",
           "id": "b-c14",
           "optionIds": [
@@ -627,13 +628,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 68.75
+            "y": 38.375
           },
           "direction": 180,
-          "width": 36,
+          "width": 24.75,
           "depth": 13,
-          "height": 18,
-          "elevation": 78,
+          "height": 44,
+          "elevation": 52,
           "phase": "demo",
           "id": "b-c15",
           "optionIds": [
@@ -645,13 +646,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 99.375
+            "y": 68.75
           },
           "direction": 180,
-          "width": 25.25,
+          "width": 36,
           "depth": 13,
-          "height": 42,
-          "elevation": 54,
+          "height": 19,
+          "elevation": 77,
           "phase": "demo",
           "id": "b-c16",
           "optionIds": [
@@ -663,13 +664,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 99.375
           },
           "direction": 180,
-          "width": 36,
+          "width": 25.25,
           "depth": 13,
-          "height": 24,
-          "elevation": 72,
+          "height": 44,
+          "elevation": 52,
           "phase": "demo",
           "id": "b-c17",
           "optionIds": [
@@ -678,17 +679,16 @@
           ]
         },
         "b-c18": {
-          "kind": "fridge",
+          "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 130.5
           },
           "direction": 180,
-          "width": 36,
-          "depth": 30,
-          "height": 70,
-          "elevation": 0,
-          "fridgeStyle": "frenchDoor",
+          "width": 37,
+          "depth": 13,
+          "height": 24,
+          "elevation": 72,
           "phase": "demo",
           "id": "b-c18",
           "optionIds": [
@@ -697,17 +697,17 @@
           ]
         },
         "b-c19": {
-          "kind": "box",
-          "label": "Crown box",
+          "kind": "fridge",
           "origin": {
             "x": 156,
-            "y": 74
+            "y": 130.5
           },
           "direction": 180,
-          "width": 148,
-          "depth": 14,
-          "height": 10,
-          "elevation": 96,
+          "width": 37,
+          "depth": 34,
+          "height": 71,
+          "elevation": 0,
+          "fridgeStyle": "frenchDoor",
           "phase": "demo",
           "id": "b-c19",
           "optionIds": [
@@ -716,6 +716,25 @@
           ]
         },
         "b-c20": {
+          "kind": "box",
+          "label": "Crown box",
+          "origin": {
+            "x": 156,
+            "y": 74.5
+          },
+          "direction": 180,
+          "width": 149,
+          "depth": 14,
+          "height": 11,
+          "elevation": 96,
+          "phase": "demo",
+          "id": "b-c20",
+          "optionIds": [
+            "option-a",
+            "option-b"
+          ]
+        },
+        "b-c21": {
           "kind": "base",
           "origin": {
             "x": 0,
@@ -732,12 +751,12 @@
           "counterColor": "#f3f2ee",
           "backsplash": "none",
           "phase": "demo",
-          "id": "b-c20",
+          "id": "b-c21",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c21": {
+        "b-c22": {
           "kind": "shelf",
           "origin": {
             "x": 0,
@@ -751,50 +770,36 @@
           "shelves": 4,
           "frontColor": "#f1efe9",
           "phase": "demo",
-          "id": "b-c21",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c22": {
-          "kind": "island",
-          "origin": {
-            "x": 78,
-            "y": 100
-          },
-          "direction": 90,
-          "width": 30,
-          "depth": 48,
-          "height": 34.5,
-          "elevation": 0,
-          "frontColor": "#c9a36b",
-          "handles": "none",
-          "counterMaterial": "laminate",
-          "counterColor": "#f3f2ee",
-          "phase": "demo",
           "id": "b-c22",
           "optionIds": [
             "option-b"
           ]
         },
         "b-c23": {
-          "kind": "recessedLight",
+          "kind": "island",
           "origin": {
-            "x": 46,
-            "y": 47
+            "x": 73,
+            "y": 143
           },
           "direction": 90,
-          "width": 6,
-          "depth": 6,
-          "height": 0.5,
-          "elevation": 107.5,
-          "phase": "existing",
-          "id": "b-c23"
+          "width": 30,
+          "depth": 45,
+          "height": 35,
+          "elevation": 0,
+          "frontColor": "#c9a36b",
+          "handles": "none",
+          "counterMaterial": "laminate",
+          "counterColor": "#f3f2ee",
+          "phase": "demo",
+          "id": "b-c23",
+          "optionIds": [
+            "option-b"
+          ]
         },
         "b-c24": {
           "kind": "recessedLight",
           "origin": {
-            "x": 110,
+            "x": 46,
             "y": 47
           },
           "direction": 90,
@@ -808,8 +813,8 @@
         "b-c25": {
           "kind": "recessedLight",
           "origin": {
-            "x": 46,
-            "y": 122
+            "x": 110,
+            "y": 47
           },
           "direction": 90,
           "width": 6,
@@ -822,7 +827,7 @@
         "b-c26": {
           "kind": "recessedLight",
           "origin": {
-            "x": 110,
+            "x": 46,
             "y": 122
           },
           "direction": 90,
@@ -836,8 +841,8 @@
         "b-c27": {
           "kind": "recessedLight",
           "origin": {
-            "x": 46,
-            "y": 197
+            "x": 110,
+            "y": 122
           },
           "direction": 90,
           "width": 6,
@@ -850,7 +855,7 @@
         "b-c28": {
           "kind": "recessedLight",
           "origin": {
-            "x": 110,
+            "x": 46,
             "y": 197
           },
           "direction": 90,
@@ -862,6 +867,20 @@
           "id": "b-c28"
         },
         "b-c29": {
+          "kind": "recessedLight",
+          "origin": {
+            "x": 110,
+            "y": 197
+          },
+          "direction": 90,
+          "width": 6,
+          "depth": 6,
+          "height": 0.5,
+          "elevation": 107.5,
+          "phase": "existing",
+          "id": "b-c29"
+        },
+        "b-c30": {
           "kind": "pendant",
           "origin": {
             "x": 78,
@@ -873,41 +892,73 @@
           "height": 40,
           "elevation": 68,
           "phase": "existing",
-          "id": "b-c29"
-        },
-        "b-c30": {
-          "kind": "furniture",
-          "piece": "bookcase",
-          "origin": {
-            "x": 156,
-            "y": 172
-          },
-          "direction": 180,
-          "width": 24,
-          "depth": 12,
-          "height": 72,
-          "elevation": 0,
-          "phase": "existing",
-          "wood": "darkLog",
           "id": "b-c30"
         },
         "b-c31": {
           "kind": "furniture",
-          "piece": "dresser",
+          "piece": "bookcase",
           "origin": {
             "x": 156,
-            "y": 232
+            "y": 164
           },
           "direction": 180,
-          "width": 60,
-          "depth": 20,
-          "height": 34,
+          "width": 26,
+          "depth": 12,
+          "height": 76,
           "elevation": 0,
           "phase": "existing",
-          "wood": "fumedOak",
+          "wood": "darkLog",
           "id": "b-c31"
         },
         "b-c32": {
+          "kind": "furniture",
+          "piece": "dresser",
+          "origin": {
+            "x": 156,
+            "y": 206
+          },
+          "direction": 180,
+          "width": 54,
+          "depth": 20,
+          "height": 33,
+          "elevation": 0,
+          "phase": "existing",
+          "wood": "fumedOak",
+          "id": "b-c32"
+        },
+        "b-c33": {
+          "kind": "furniture",
+          "piece": "dresser",
+          "origin": {
+            "x": 0,
+            "y": 308.5
+          },
+          "direction": 0,
+          "width": 35,
+          "depth": 20,
+          "height": 35,
+          "elevation": 0,
+          "phase": "existing",
+          "wood": "hickory",
+          "id": "b-c33"
+        },
+        "b-c34": {
+          "kind": "box",
+          "label": "Drinks refrigerator",
+          "origin": {
+            "x": 0,
+            "y": 280
+          },
+          "direction": 0,
+          "width": 22,
+          "depth": 24,
+          "height": 32,
+          "elevation": 0,
+          "frontColor": "#26241f",
+          "phase": "existing",
+          "id": "b-c34"
+        },
+        "b-c35": {
           "kind": "furniture",
           "piece": "diningTable",
           "origin": {
@@ -921,9 +972,9 @@
           "elevation": 0,
           "phase": "existing",
           "wood": "hickory",
-          "id": "b-c32"
+          "id": "b-c35"
         },
-        "b-c33": {
+        "b-c36": {
           "kind": "furniture",
           "piece": "diningChair",
           "origin": {
@@ -936,9 +987,9 @@
           "height": 38,
           "elevation": 0,
           "phase": "existing",
-          "id": "b-c33"
+          "id": "b-c36"
         },
-        "b-c34": {
+        "b-c37": {
           "kind": "furniture",
           "piece": "diningChair",
           "origin": {
@@ -951,9 +1002,9 @@
           "height": 38,
           "elevation": 0,
           "phase": "existing",
-          "id": "b-c34"
+          "id": "b-c37"
         },
-        "b-c35": {
+        "b-c38": {
           "kind": "furniture",
           "piece": "diningChair",
           "origin": {
@@ -966,9 +1017,9 @@
           "height": 38,
           "elevation": 0,
           "phase": "existing",
-          "id": "b-c35"
+          "id": "b-c38"
         },
-        "b-c36": {
+        "b-c39": {
           "kind": "furniture",
           "piece": "diningChair",
           "origin": {
@@ -981,30 +1032,14 @@
           "height": 38,
           "elevation": 0,
           "phase": "existing",
-          "id": "b-c36"
+          "id": "b-c39"
         },
-        "b-c37": {
-          "kind": "box",
-          "label": "Chimney breast",
-          "origin": {
-            "x": 78,
-            "y": 330
-          },
-          "direction": 270,
-          "width": 60,
-          "depth": 14,
-          "height": 108,
-          "elevation": 0,
-          "frontColor": "#ece6d6",
-          "phase": "existing",
-          "id": "b-c37"
-        },
-        "b-c38": {
+        "b-c40": {
           "kind": "box",
           "label": "Fireplace",
           "origin": {
             "x": 78,
-            "y": 317
+            "y": 330
           },
           "direction": 270,
           "width": 40,
@@ -1013,9 +1048,9 @@
           "elevation": 12,
           "frontColor": "#26241f",
           "phase": "existing",
-          "id": "b-c38"
+          "id": "b-c40"
         },
-        "b-c39": {
+        "b-c41": {
           "kind": "dishwasher",
           "origin": {
             "x": 0,
@@ -1028,12 +1063,12 @@
           "elevation": 0,
           "applianceFinish": "panel",
           "phase": "new",
-          "id": "b-c39",
+          "id": "b-c41",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c40": {
+        "b-c42": {
           "kind": "sink",
           "origin": {
             "x": 0,
@@ -1045,12 +1080,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c40",
+          "id": "b-c42",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c41": {
+        "b-c43": {
           "kind": "base",
           "origin": {
             "x": 0,
@@ -1063,12 +1098,12 @@
           "elevation": 0,
           "drawers": 3,
           "phase": "new",
-          "id": "b-c41",
+          "id": "b-c43",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c42": {
+        "b-c44": {
           "kind": "wallOven",
           "origin": {
             "x": 75.75,
@@ -1076,16 +1111,34 @@
           },
           "direction": 90,
           "width": 34.5,
-          "depth": 25,
+          "depth": 26,
           "height": 96,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c42",
+          "id": "b-c44",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c43": {
+        "b-c45": {
+          "kind": "box",
+          "label": "Crown box",
+          "origin": {
+            "x": 75.75,
+            "y": 0
+          },
+          "direction": 90,
+          "width": 34.5,
+          "depth": 27,
+          "height": 11,
+          "elevation": 96,
+          "phase": "new",
+          "id": "b-c45",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c46": {
           "kind": "base",
           "origin": {
             "x": 106.5,
@@ -1097,12 +1150,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c43",
+          "id": "b-c46",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c44": {
+        "b-c47": {
           "kind": "cornerBase",
           "origin": {
             "x": 138,
@@ -1111,58 +1164,6 @@
           "direction": 90,
           "width": 36,
           "depth": 36,
-          "height": 35.5,
-          "elevation": 0,
-          "phase": "new",
-          "id": "b-c44",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c45": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 43.375
-          },
-          "direction": 180,
-          "width": 14.75,
-          "depth": 24,
-          "height": 35.5,
-          "elevation": 0,
-          "drawers": 4,
-          "phase": "new",
-          "id": "b-c45",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c46": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 68.75
-          },
-          "direction": 180,
-          "width": 36,
-          "depth": 24,
-          "height": 35.5,
-          "elevation": 0,
-          "phase": "new",
-          "id": "b-c46",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c47": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 91.25
-          },
-          "direction": 180,
-          "width": 9,
-          "depth": 24,
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
@@ -1175,6 +1176,58 @@
           "kind": "base",
           "origin": {
             "x": 156,
+            "y": 43.375
+          },
+          "direction": 180,
+          "width": 14.75,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "drawers": 4,
+          "phase": "new",
+          "id": "b-c48",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c49": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
+            "y": 68.75
+          },
+          "direction": 180,
+          "width": 36,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "phase": "new",
+          "id": "b-c49",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c50": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
+            "y": 91.25
+          },
+          "direction": 180,
+          "width": 9,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "phase": "new",
+          "id": "b-c50",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c51": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
             "y": 103.875
           },
           "direction": 180,
@@ -1183,12 +1236,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c48",
+          "id": "b-c51",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c49": {
+        "b-c52": {
           "kind": "cooktop",
           "origin": {
             "x": 154,
@@ -1200,12 +1253,12 @@
           "height": 1.5,
           "elevation": 37,
           "phase": "new",
-          "id": "b-c49",
+          "id": "b-c52",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c50": {
+        "b-c53": {
           "kind": "hood",
           "origin": {
             "x": 156,
@@ -1214,59 +1267,8 @@
           "direction": 180,
           "width": 36,
           "depth": 20,
-          "height": 12,
-          "elevation": 66,
-          "phase": "new",
-          "id": "b-c50",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c51": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 13
-          },
-          "direction": 180,
-          "width": 26,
-          "depth": 13,
-          "height": 42,
-          "elevation": 54,
-          "phase": "new",
-          "id": "b-c51",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c52": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 38.375
-          },
-          "direction": 180,
-          "width": 24.75,
-          "depth": 13,
-          "height": 42,
-          "elevation": 54,
-          "phase": "new",
-          "id": "b-c52",
-          "optionIds": [
-            "option-a"
-          ]
-        },
-        "b-c53": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 68.75
-          },
-          "direction": 180,
-          "width": 36,
-          "depth": 13,
-          "height": 18,
-          "elevation": 78,
+          "height": 19,
+          "elevation": 58,
           "phase": "new",
           "id": "b-c53",
           "optionIds": [
@@ -1277,13 +1279,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 99.375
+            "y": 13
           },
           "direction": 180,
-          "width": 25.25,
+          "width": 26,
           "depth": 13,
-          "height": 42,
-          "elevation": 54,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c54",
           "optionIds": [
@@ -1294,13 +1296,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 38.375
           },
           "direction": 180,
-          "width": 36,
+          "width": 24.75,
           "depth": 13,
-          "height": 24,
-          "elevation": 72,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c55",
           "optionIds": [
@@ -1308,17 +1310,16 @@
           ]
         },
         "b-c56": {
-          "kind": "fridge",
+          "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 68.75
           },
           "direction": 180,
           "width": 36,
-          "depth": 30,
-          "height": 70,
-          "elevation": 0,
-          "fridgeStyle": "frenchDoor",
+          "depth": 13,
+          "height": 19,
+          "elevation": 77,
           "phase": "new",
           "id": "b-c56",
           "optionIds": [
@@ -1326,17 +1327,16 @@
           ]
         },
         "b-c57": {
-          "kind": "box",
-          "label": "Crown box",
+          "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 74
+            "y": 99.375
           },
           "direction": 180,
-          "width": 148,
-          "depth": 14,
-          "height": 10,
-          "elevation": 96,
+          "width": 25.25,
+          "depth": 13,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c57",
           "optionIds": [
@@ -1344,6 +1344,59 @@
           ]
         },
         "b-c58": {
+          "kind": "wall",
+          "origin": {
+            "x": 156,
+            "y": 130.5
+          },
+          "direction": 180,
+          "width": 37,
+          "depth": 13,
+          "height": 24,
+          "elevation": 72,
+          "phase": "new",
+          "id": "b-c58",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c59": {
+          "kind": "fridge",
+          "origin": {
+            "x": 156,
+            "y": 130.5
+          },
+          "direction": 180,
+          "width": 37,
+          "depth": 34,
+          "height": 71,
+          "elevation": 0,
+          "fridgeStyle": "frenchDoor",
+          "phase": "new",
+          "id": "b-c59",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c60": {
+          "kind": "box",
+          "label": "Crown box",
+          "origin": {
+            "x": 156,
+            "y": 74.5
+          },
+          "direction": 180,
+          "width": 149,
+          "depth": 14,
+          "height": 11,
+          "elevation": 96,
+          "phase": "new",
+          "id": "b-c60",
+          "optionIds": [
+            "option-a"
+          ]
+        },
+        "b-c61": {
           "kind": "underCabinetLight",
           "origin": {
             "x": 152,
@@ -1353,14 +1406,14 @@
           "width": 18,
           "depth": 2,
           "height": 0.75,
-          "elevation": 53.25,
+          "elevation": 51.25,
           "phase": "new",
-          "id": "b-c58",
+          "id": "b-c61",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c59": {
+        "b-c62": {
           "kind": "underCabinetLight",
           "origin": {
             "x": 152,
@@ -1370,14 +1423,14 @@
           "width": 18,
           "depth": 2,
           "height": 0.75,
-          "elevation": 53.25,
+          "elevation": 51.25,
           "phase": "new",
-          "id": "b-c59",
+          "id": "b-c62",
           "optionIds": [
             "option-a"
           ]
         },
-        "b-c60": {
+        "b-c63": {
           "kind": "cornerBase",
           "origin": {
             "x": 18,
@@ -1390,12 +1443,12 @@
           "elevation": 0,
           "corner": "right",
           "phase": "new",
-          "id": "b-c60",
+          "id": "b-c63",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c61": {
+        "b-c64": {
           "kind": "base",
           "origin": {
             "x": 41,
@@ -1407,12 +1460,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c61",
+          "id": "b-c64",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c62": {
+        "b-c65": {
           "kind": "tall",
           "origin": {
             "x": 58,
@@ -1424,12 +1477,12 @@
           "height": 96,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c62",
+          "id": "b-c65",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c63": {
+        "b-c66": {
           "kind": "wallOven",
           "origin": {
             "x": 85,
@@ -1441,12 +1494,12 @@
           "height": 96,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c63",
+          "id": "b-c66",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c64": {
+        "b-c67": {
           "kind": "base",
           "origin": {
             "x": 110,
@@ -1459,12 +1512,12 @@
           "elevation": 0,
           "drawers": 3,
           "phase": "new",
-          "id": "b-c64",
+          "id": "b-c67",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c65": {
+        "b-c68": {
           "kind": "base",
           "origin": {
             "x": 0,
@@ -1477,12 +1530,12 @@
           "elevation": 0,
           "drawers": 3,
           "phase": "new",
-          "id": "b-c65",
+          "id": "b-c68",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c66": {
+        "b-c69": {
           "kind": "dishwasher",
           "origin": {
             "x": 0,
@@ -1495,12 +1548,12 @@
           "elevation": 0,
           "applianceFinish": "panel",
           "phase": "new",
-          "id": "b-c66",
+          "id": "b-c69",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c67": {
+        "b-c70": {
           "kind": "sink",
           "origin": {
             "x": 0,
@@ -1512,12 +1565,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c67",
+          "id": "b-c70",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c68": {
+        "b-c71": {
           "kind": "base",
           "origin": {
             "x": 0,
@@ -1529,12 +1582,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c68",
+          "id": "b-c71",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c69": {
+        "b-c72": {
           "kind": "cornerBase",
           "origin": {
             "x": 138,
@@ -1543,58 +1596,6 @@
           "direction": 90,
           "width": 36,
           "depth": 36,
-          "height": 35.5,
-          "elevation": 0,
-          "phase": "new",
-          "id": "b-c69",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c70": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 43.375
-          },
-          "direction": 180,
-          "width": 14.75,
-          "depth": 24,
-          "height": 35.5,
-          "elevation": 0,
-          "drawers": 4,
-          "phase": "new",
-          "id": "b-c70",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c71": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 68.75
-          },
-          "direction": 180,
-          "width": 36,
-          "depth": 24,
-          "height": 35.5,
-          "elevation": 0,
-          "phase": "new",
-          "id": "b-c71",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c72": {
-          "kind": "base",
-          "origin": {
-            "x": 156,
-            "y": 91.25
-          },
-          "direction": 180,
-          "width": 9,
-          "depth": 24,
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
@@ -1607,6 +1608,58 @@
           "kind": "base",
           "origin": {
             "x": 156,
+            "y": 43.375
+          },
+          "direction": 180,
+          "width": 14.75,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "drawers": 4,
+          "phase": "new",
+          "id": "b-c73",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c74": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
+            "y": 68.75
+          },
+          "direction": 180,
+          "width": 36,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "phase": "new",
+          "id": "b-c74",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c75": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
+            "y": 91.25
+          },
+          "direction": 180,
+          "width": 9,
+          "depth": 24,
+          "height": 35.5,
+          "elevation": 0,
+          "phase": "new",
+          "id": "b-c75",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c76": {
+          "kind": "base",
+          "origin": {
+            "x": 156,
             "y": 103.875
           },
           "direction": 180,
@@ -1615,12 +1668,12 @@
           "height": 35.5,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c73",
+          "id": "b-c76",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c74": {
+        "b-c77": {
           "kind": "cooktop",
           "origin": {
             "x": 154,
@@ -1632,12 +1685,12 @@
           "height": 1.5,
           "elevation": 37,
           "phase": "new",
-          "id": "b-c74",
+          "id": "b-c77",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c75": {
+        "b-c78": {
           "kind": "hood",
           "origin": {
             "x": 156,
@@ -1646,59 +1699,8 @@
           "direction": 180,
           "width": 36,
           "depth": 20,
-          "height": 12,
-          "elevation": 66,
-          "phase": "new",
-          "id": "b-c75",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c76": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 13
-          },
-          "direction": 180,
-          "width": 26,
-          "depth": 13,
-          "height": 42,
-          "elevation": 54,
-          "phase": "new",
-          "id": "b-c76",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c77": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 38.375
-          },
-          "direction": 180,
-          "width": 24.75,
-          "depth": 13,
-          "height": 42,
-          "elevation": 54,
-          "phase": "new",
-          "id": "b-c77",
-          "optionIds": [
-            "option-b"
-          ]
-        },
-        "b-c78": {
-          "kind": "wall",
-          "origin": {
-            "x": 156,
-            "y": 68.75
-          },
-          "direction": 180,
-          "width": 36,
-          "depth": 13,
-          "height": 18,
-          "elevation": 78,
+          "height": 19,
+          "elevation": 58,
           "phase": "new",
           "id": "b-c78",
           "optionIds": [
@@ -1709,13 +1711,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 99.375
+            "y": 13
           },
           "direction": 180,
-          "width": 25.25,
+          "width": 26,
           "depth": 13,
-          "height": 42,
-          "elevation": 54,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c79",
           "optionIds": [
@@ -1726,13 +1728,13 @@
           "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 38.375
           },
           "direction": 180,
-          "width": 36,
+          "width": 24.75,
           "depth": 13,
-          "height": 24,
-          "elevation": 72,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c80",
           "optionIds": [
@@ -1740,17 +1742,16 @@
           ]
         },
         "b-c81": {
-          "kind": "fridge",
+          "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 130
+            "y": 68.75
           },
           "direction": 180,
           "width": 36,
-          "depth": 30,
-          "height": 70,
-          "elevation": 0,
-          "fridgeStyle": "frenchDoor",
+          "depth": 13,
+          "height": 19,
+          "elevation": 77,
           "phase": "new",
           "id": "b-c81",
           "optionIds": [
@@ -1758,17 +1759,16 @@
           ]
         },
         "b-c82": {
-          "kind": "box",
-          "label": "Crown box",
+          "kind": "wall",
           "origin": {
             "x": 156,
-            "y": 74
+            "y": 99.375
           },
           "direction": 180,
-          "width": 148,
-          "depth": 14,
-          "height": 10,
-          "elevation": 96,
+          "width": 25.25,
+          "depth": 13,
+          "height": 44,
+          "elevation": 52,
           "phase": "new",
           "id": "b-c82",
           "optionIds": [
@@ -1776,6 +1776,59 @@
           ]
         },
         "b-c83": {
+          "kind": "wall",
+          "origin": {
+            "x": 156,
+            "y": 130.5
+          },
+          "direction": 180,
+          "width": 37,
+          "depth": 13,
+          "height": 24,
+          "elevation": 72,
+          "phase": "new",
+          "id": "b-c83",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c84": {
+          "kind": "fridge",
+          "origin": {
+            "x": 156,
+            "y": 130.5
+          },
+          "direction": 180,
+          "width": 37,
+          "depth": 34,
+          "height": 71,
+          "elevation": 0,
+          "fridgeStyle": "frenchDoor",
+          "phase": "new",
+          "id": "b-c84",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c85": {
+          "kind": "box",
+          "label": "Crown box",
+          "origin": {
+            "x": 156,
+            "y": 74.5
+          },
+          "direction": 180,
+          "width": 149,
+          "depth": 14,
+          "height": 11,
+          "elevation": 96,
+          "phase": "new",
+          "id": "b-c85",
+          "optionIds": [
+            "option-b"
+          ]
+        },
+        "b-c86": {
           "kind": "island",
           "origin": {
             "x": 78,
@@ -1793,12 +1846,12 @@
             "right": 1
           },
           "phase": "new",
-          "id": "b-c83",
+          "id": "b-c86",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c84": {
+        "b-c87": {
           "kind": "furniture",
           "piece": "stool",
           "origin": {
@@ -1811,12 +1864,12 @@
           "height": 25,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c84",
+          "id": "b-c87",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c85": {
+        "b-c88": {
           "kind": "furniture",
           "piece": "stool",
           "origin": {
@@ -1829,12 +1882,12 @@
           "height": 25,
           "elevation": 0,
           "phase": "new",
-          "id": "b-c85",
+          "id": "b-c88",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c86": {
+        "b-c89": {
           "kind": "pendant",
           "origin": {
             "x": 78,
@@ -1847,12 +1900,12 @@
           "elevation": 70,
           "applianceFinish": "black",
           "phase": "new",
-          "id": "b-c86",
+          "id": "b-c89",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c87": {
+        "b-c90": {
           "kind": "pendant",
           "origin": {
             "x": 78,
@@ -1865,12 +1918,12 @@
           "elevation": 70,
           "applianceFinish": "black",
           "phase": "new",
-          "id": "b-c87",
+          "id": "b-c90",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c88": {
+        "b-c91": {
           "kind": "underCabinetLight",
           "origin": {
             "x": 152,
@@ -1880,14 +1933,14 @@
           "width": 18,
           "depth": 2,
           "height": 0.75,
-          "elevation": 53.25,
+          "elevation": 51.25,
           "phase": "new",
-          "id": "b-c88",
+          "id": "b-c91",
           "optionIds": [
             "option-b"
           ]
         },
-        "b-c89": {
+        "b-c92": {
           "kind": "underCabinetLight",
           "origin": {
             "x": 152,
@@ -1897,9 +1950,9 @@
           "width": 18,
           "depth": 2,
           "height": 0.75,
-          "elevation": 53.25,
+          "elevation": 51.25,
           "phase": "new",
-          "id": "b-c89",
+          "id": "b-c92",
           "optionIds": [
             "option-b"
           ]

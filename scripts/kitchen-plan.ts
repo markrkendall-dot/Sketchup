@@ -15,11 +15,25 @@
 //   - the oven tower 34.5" wide; the refrigerator's north side 112" from the north wall; the cooktop
 //     from 50.5" to 87" from the north wall, on gas.
 //
-// NOT MEASURED, read off the photos against standard sizes: how far the pantry's south wall runs
-// before the diagonal (taken as the counter's depth plus the wall's end, photo 05); each cabinet's
-// width within its run; the tower's depth and height; the wall cabinets; the refrigerator (36" x
-// 30" x 70"); the recessed lights; the fireplace wall and its openings; the dining furniture (there
-// for scale only).
+// SCANNED by MK with a LiDAR room scan of the whole downstairs (27 Nov 2026; the file is not in this
+// repository, docs/kitchen/MEASURE.md has what was read from it). It agrees with the tape to about an
+// inch along the room (27'5.5" long, the refrigerator's north side at 112.0") and its boxes are good
+// to an inch or two, so the tape wins wherever both exist. Taken from the scan:
+//   - the refrigerator: 37" wide, 34" deep with its doors, 71" high;
+//   - the wall cabinets: from 52" up to their doors' tops at 96", the crown box above to 107"; the
+//     one over the hood starts at 77" and the one over the refrigerator at 72";
+//   - the oven tower: 26" deep, to 107" with its crown;
+//   - the pantry's south wall: 30" from the west wall to the diagonal;
+//   - the cart: 30" x 45", its top at 36.5", standing beside the refrigerator;
+//   - the east wall's small window: centred 128" from the fireplace wall;
+//   - the fireplace wall: a chimney block 72" wide in the middle of the room, 24.5" deep beyond the
+//     27'6" line, with a passage 41" wide each side (the steps down to the living room are in them);
+//   - the dining end's furniture, for scale.
+//
+// NOT MEASURED, read off the photos against standard sizes: each cabinet's width within its run; the
+// hood; the recessed lights; the passages' height and the fireplace itself.
+// The scan reads 161" wide at the dining end against the taped 13 ft at the kitchen end: the room is
+// drawn 13 ft throughout until the dining end is taped.
 // Not modelled: the open blind corner by the cooktop (drawn as a corner cabinet); the narrow
 // pull-out beside the cooktop (drawn as a 9" door); the photo shelves; the ceiling speakers and
 // vents; what is beyond the fireplace wall's two openings. The dark floor in the kitchen half is
@@ -43,9 +57,9 @@ export const CEILING = 108;
 const TE = 6.5;
 /**
  * The pantry's walls, by their kitchen-side faces: the south wall's (y), how far it runs from the
- * west wall before the diagonal (x, a guess), the east wall's (x) and where that wall ends (y).
+ * west wall before the diagonal (x, scanned), the east wall's (x) and where that wall ends (y).
  */
-const PANTRY = { south: 60, run: 33, east: 58.5, end: 34 };
+const PANTRY = { south: 60, run: 30, east: 58.5, end: 34 };
 /** Where the west run starts (against the pantry's south wall) and the oven tower's west side (against its east wall). */
 const LEFT_START = PANTRY.south;
 const TOWER_X0 = PANTRY.east;
@@ -69,17 +83,22 @@ const WHITE = '#f1efe9';
 /** The counters are 37" high (measured): a 35.5" cabinet under a 1.5" top. */
 const BASE_H = 35.5;
 const BASE = { depth: 24, height: BASE_H, elevation: 0 };
-/** Wall cabinets from 54" to the crown box at 96". */
-const UPPER = { depth: 13, height: 42, elevation: 54 };
+/** Wall cabinets from 52" to the crown box at 96" (scanned). */
+const UPPER = { depth: 13, height: 44, elevation: 52 };
+/** The crown box over the wall cabinets and the oven tower: from 96" to 107" (scanned), a little short of the ceiling. */
+const CROWN = { height: 11, elevation: 96 };
 
 /** A fixture against the left wall (facing right), the far wall (facing the camera) or the right wall (facing left), by where its middle is along that wall. */
 const onLeft = (y: number): Pick<Fixture, 'origin' | 'direction'> => ({ origin: { x: 0, y }, direction: 0 });
 const onFar = (x: number): Pick<Fixture, 'origin' | 'direction'> => ({ origin: { x, y: 0 }, direction: 90 });
 const onRight = (y: number): Pick<Fixture, 'origin' | 'direction'> => ({ origin: { x: ROOM.w, y }, direction: 180 });
 
-/** The cooktop's middle (it runs from 50.5" to 87" from the north wall) and the refrigerator's (its north side is at 112"; 36" wide is a guess). */
+/** The cooktop's middle (it runs from 50.5" to 87" from the north wall) and the refrigerator (its north side is at 112", measured; its size is scanned). */
 const COOKTOP_Y = 68.75;
-const FRIDGE_Y = 130;
+const FRIDGE = { width: 37, depth: 34, height: 71 };
+const FRIDGE_Y = 112 + FRIDGE.width / 2;
+/** The oven tower's depth (scanned). */
+const TOWER_D = 26;
 
 /**
  * The cooktop wall (photo 04), the same in every layout so far. From the far corner: the corner
@@ -96,15 +115,25 @@ function rightRun(lid: Id, phase: Phase): Id[] {
     add({ kind: 'base', ...onRight(91.25), width: 9, ...BASE }),
     add({ kind: 'base', ...onRight(103.875), width: 16.25, ...BASE }),
     add({ kind: 'cooktop', origin: { x: ROOM.w - 2, y: COOKTOP_Y }, direction: 180, width: 36, depth: 21, height: 1.5, elevation: BASE_H + 1.5 }),
-    add({ kind: 'hood', ...onRight(COOKTOP_Y), width: 36, depth: 20, height: 12, elevation: 66 }),
+    // The hood's top is the scanned underside of the cabinet over it; its height is read off photo 04.
+    add({ kind: 'hood', ...onRight(COOKTOP_Y), width: 36, depth: 20, height: 19, elevation: 58 }),
     // The wall cabinets are on the east wall only, starting at the north wall (MK): no corner unit.
     add({ kind: 'wall', ...onRight(13), width: 26, ...UPPER }),
     add({ kind: 'wall', ...onRight(38.375), width: 24.75, ...UPPER }),
-    add({ kind: 'wall', ...onRight(COOKTOP_Y), width: 36, depth: 13, height: 18, elevation: 78 }),
+    add({ kind: 'wall', ...onRight(COOKTOP_Y), width: 36, depth: 13, height: 19, elevation: 77 }),
     add({ kind: 'wall', ...onRight(99.375), width: 25.25, ...UPPER }),
-    add({ kind: 'wall', ...onRight(FRIDGE_Y), width: 36, depth: 13, height: 24, elevation: 72 }),
-    add({ kind: 'fridge', ...onRight(FRIDGE_Y), width: 36, depth: 30, height: 70, elevation: 0, fridgeStyle: 'frenchDoor' }),
-    add({ kind: 'box', label: 'Crown box', ...onRight(74), width: 148, depth: 14, height: 10, elevation: 96 }),
+    add({ kind: 'wall', ...onRight(FRIDGE_Y), width: FRIDGE.width, depth: 13, height: 24, elevation: 72 }),
+    add({ kind: 'fridge', ...onRight(FRIDGE_Y), ...FRIDGE, elevation: 0, fridgeStyle: 'frenchDoor' }),
+    add({ kind: 'box', label: 'Crown box', ...onRight(74.5), width: 149, depth: 14, ...CROWN }),
+  ];
+}
+
+/** The oven tower against the pantry's stub wall, under its crown. */
+function tower(lid: Id, phase: Phase): Id[] {
+  const at = onFar(TOWER_X0 + TOWER_W / 2);
+  return [
+    fixture(lid, { kind: 'wallOven', ...at, width: TOWER_W, depth: TOWER_D, height: CROWN.elevation, elevation: 0, phase }),
+    fixture(lid, { kind: 'box', label: 'Crown box', ...at, width: TOWER_W, depth: TOWER_D + 1, ...CROWN, phase }),
   ];
 }
 
@@ -120,7 +149,7 @@ function existingKitchen(lid: Id): { casework: Id[]; pantry: Id[]; cart: Id } {
     add({ kind: 'sink', ...onLeft(WEST.sink), width: 36, ...BASE, ...LOW_TILE }),
     add({ kind: 'base', ...onLeft(WEST.drawers), width: 40, ...BASE, drawers: 2, ...LOW_TILE }),
     // The far wall: the oven tower against the pantry's stub, then a base cabinet under the window to the corner unit.
-    add({ kind: 'wallOven', ...onFar(TOWER_X0 + TOWER_W / 2), width: TOWER_W, depth: 25, height: 96, elevation: 0 }),
+    ...tower(lid, 'existing'),
     add({ kind: 'base', ...onFar(TOWER_X0 + TOWER_W + farBase / 2), width: farBase, ...BASE }),
     ...rightRun(lid, 'existing'),
   ];
@@ -129,8 +158,8 @@ function existingKitchen(lid: Id): { casework: Id[]; pantry: Id[]; cart: Id } {
     add({ kind: 'base', ...onLeft(13), width: 24, ...BASE, drawers: 3, frontColor: WHITE, counterMaterial: 'laminate', counterColor: '#f3f2ee', backsplash: 'none' }),
     add({ kind: 'shelf', ...onLeft(19), width: 36, depth: 12, height: 50, elevation: 44, shelves: 4, frontColor: WHITE }),
   ];
-  // The movable cart in the middle: an oak frame under a white top.
-  const cart = add({ kind: 'island', origin: { x: ROOM.w / 2, y: 100 }, direction: 90, width: 30, depth: 48, height: 34.5, elevation: 0, frontColor: CART_OAK, handles: 'none', counterMaterial: 'laminate', counterColor: '#f3f2ee' });
+  // The movable cart, an oak frame under a white top, where the scan found it: beside the refrigerator.
+  const cart = add({ kind: 'island', origin: { x: 73, y: 143 }, direction: 90, width: 30, depth: 45, height: 35, elevation: 0, frontColor: CART_OAK, handles: 'none', counterMaterial: 'laminate', counterColor: '#f3f2ee' });
   return { casework, pantry, cart };
 }
 
@@ -142,20 +171,22 @@ function lights(lid: Id): void {
   fixture(lid, { kind: 'pendant', origin: { x: ROOM.w / 2, y: 265 }, direction: 90, width: 18, depth: 18, height: CEILING - 68, elevation: 68, phase: 'existing' });
 }
 
-/** The dining end and the wall past the refrigerator (photos 03 and 04): rough, for scale. */
+/** The dining end and the wall past the refrigerator (photos 03 and 04), placed and sized from the scan: for scale. */
 function dining(lid: Id): void {
   // furnish() places proposed furniture; this is what is there today.
   const have = (id: Id) => store().updateFixture(lid, id, { phase: 'existing' });
-  have(furnish(lid, 'bookcase', { x: ROOM.w, y: 172 }, 180, { width: 24, wood: 'darkLog' }));
-  have(furnish(lid, 'dresser', { x: ROOM.w, y: 232 }, 180, { width: 60, wood: 'fumedOak' }));
+  have(furnish(lid, 'bookcase', { x: ROOM.w, y: 164 }, 180, { width: 26, height: 76, wood: 'darkLog' }));
+  have(furnish(lid, 'dresser', { x: ROOM.w, y: 206 }, 180, { width: 54, height: 33, wood: 'fumedOak' }));
+  // On the west wall by the fireplace: a sideboard under the window and a drinks refrigerator.
+  have(furnish(lid, 'dresser', { x: 0, y: 308.5 }, 0, { width: 35, height: 35, wood: 'hickory' }));
+  fixture(lid, { kind: 'box', label: 'Drinks refrigerator', origin: { x: 0, y: 280 }, direction: 0, width: 22, depth: 24, height: 32, elevation: 0, frontColor: '#26241f', phase: 'existing' });
   have(furnish(lid, 'diningTable', { x: ROOM.w / 2, y: 250 }, 90, { width: 48, depth: 48, wood: 'hickory' }));
   have(furnish(lid, 'diningChair', { x: ROOM.w / 2, y: 230 }, 90));
   have(furnish(lid, 'diningChair', { x: ROOM.w / 2, y: 318 }, 270));
   have(furnish(lid, 'diningChair', { x: ROOM.w / 2 - 44, y: 274 }, 0));
   have(furnish(lid, 'diningChair', { x: ROOM.w / 2 + 44, y: 274 }, 180));
-  // The fireplace in its chimney breast, in the middle of the end wall.
-  fixture(lid, { kind: 'box', label: 'Chimney breast', origin: { x: ROOM.w / 2, y: ROOM.d }, direction: 270, width: 60, depth: 14, height: CEILING, elevation: 0, frontColor: '#ece6d6', phase: 'existing' });
-  fixture(lid, { kind: 'box', label: 'Fireplace', origin: { x: ROOM.w / 2, y: ROOM.d - 13 }, direction: 270, width: 40, depth: 2, height: 34, elevation: 12, frontColor: '#26241f', phase: 'existing' });
+  // The fireplace, in the chimney block's face: the end wall between the two passages is that face (scanned).
+  fixture(lid, { kind: 'box', label: 'Fireplace', origin: { x: ROOM.w / 2, y: ROOM.d }, direction: 270, width: 40, depth: 2, height: 34, elevation: 12, frontColor: '#26241f', phase: 'existing' });
 }
 
 const mid = (a: Vec2, b: Vec2): Vec2 => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -191,15 +222,16 @@ function room(lid: Id): void {
   addOpeningAt(lid, mid(p1, p2), { type: 'door', width: 28, height: 81, into: { x: -1, y: -1 }, leafColor: '#f0eee8' });
   // Windows (they stay; all measured). North wall: the pantry's and the one over the counter, each
   // 23" from its corner. West wall: the slider over the sink, the sliding glass door, a window near
-  // the dining end. East wall: a small high one past the refrigerator.
+  // the dining end. East wall: a small high one past the refrigerator (its place along the wall is scanned).
   win(lid, { x: 32.75, y: -h }, 19.5, 52, 1, 2, { sill: 43 });
   win(lid, { x: ROOM.w - 32.75, y: -h }, 19.5, 52, 1, 2, { sill: 43 });
   win(lid, { x: -h, y: 103.75 }, 54.5, 47, 1, 1, { sill: 49, sashes: 2 });
   addOpeningAt(lid, { x: -h, y: 213 }, { type: 'door', width: 68, height: 93, sliding: true });
   win(lid, { x: -h, y: 309 }, 34, 55, 1, 2, { sill: 40 });
-  win(lid, { x: ROOM.w + h, y: 210.75 }, 22.5, 22.5, 1, 1, { sill: 67.5 });
-  // The fireplace wall at the dining end: an opening each side of the chimney breast.
-  for (const x of [24, ROOM.w - 24]) addOpeningAt(lid, { x, y: ROOM.d + h }, { type: 'passage', width: 36, height: 84, sill: 0 });
+  win(lid, { x: ROOM.w + h, y: ROOM.d - 128 }, 22.5, 22.5, 1, 1, { sill: 67.5 });
+  // The fireplace wall at the dining end: the chimney block, 72" wide, with a passage each side of
+  // it (41" in the scan, drawn 40" to leave the corners; their height is read off photo 03).
+  for (const x of [21, ROOM.w - 21]) addOpeningAt(lid, { x, y: ROOM.d + h }, { type: 'passage', width: 40, height: 92, sill: 0 });
   const finishes = { wallFinish: 'paint', wallColor: WALL_GREY, floorFinish: 'boards', floorColor: OAK_FLOOR, ceilingFinish: 'paint', ceilingColor: '#f4f3ee' } as const;
   label(lid, 'Kitchen', { x: ROOM.w / 2, y: 200 }, 'existing', finishes);
   label(lid, 'Pantry', { x: 12, y: 12 }, 'existing', finishes);
@@ -231,7 +263,7 @@ function draftA(lid: Id, option: Id, old: { casework: Id[] }): void {
   add({ kind: 'dishwasher', ...onLeft(WEST.dishwasher), width: 24, ...BASE, applianceFinish: 'panel' });
   add({ kind: 'sink', ...onLeft(WEST.sink), width: 36, ...BASE });
   add({ kind: 'base', ...onLeft(WEST.drawers), width: 40, ...BASE, drawers: 3 });
-  add({ kind: 'wallOven', ...onFar(TOWER_X0 + TOWER_W / 2), width: TOWER_W, depth: 25, height: 96, elevation: 0 });
+  tower(lid, NEW);
   add({ kind: 'base', ...onFar(TOWER_X0 + TOWER_W + farBase / 2), width: farBase, ...BASE });
   rightRun(lid, NEW);
   underCabinetLights(lid);

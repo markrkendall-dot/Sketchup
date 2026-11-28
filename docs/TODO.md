@@ -6,14 +6,20 @@ Nothing open for 146 Mick Road.
 
 ## The 2926 Wesley kitchen redesign (`scripts/kitchen-plan.ts`)
 
-- [ ] Still unmeasured (`docs/kitchen/MEASURE.md`, "Still to measure"): the refrigerator, the wall
-      cabinets, each cabinet's width, the lights, the fireplace wall.
+- [ ] Still unmeasured (`docs/kitchen/MEASURE.md`, "Still to measure"): each cabinet's width, the
+      hood, the lights, the width at the dining end (the scan reads 161", the tape 156" at the
+      kitchen end), the fireplace passages and the steps down to the living room.
 - [ ] Agree the designs with MK (how many, and the brief for each) and replace the two drafts.
 - [ ] The kitchen is its own plan for now: join it to the rest of 2926 Wesley (the house with the
-      bike shed) once that plan is in this repository.
+      bike shed) once that plan is in this repository. MK's scan of 27 Nov 2026 covers the whole
+      downstairs, but MK does not want his house shared broadly and this repository is public:
+      where the downstairs plan is to live is MK's to decide first.
 
 ## Done
 
+- [x] 28 Nov 2026: the 2926 Wesley kitchen corrected from MK's LiDAR scan: the refrigerator, the
+      wall cabinets and crown, the oven tower, the pantry's south wall, the cart, the east wall's
+      small window, the fireplace wall and the dining end's furniture.
 - [x] 16 Nov 2026: the 2926 Wesley kitchen rebuilt to MK's measurements (room, windows, doors,
       pantry, cabinet runs, cooktop and refrigerator). The dark floor is paint under a damaged
       floor: one wood floor is drawn throughout, as MK asked.
